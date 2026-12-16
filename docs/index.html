@@ -1,0 +1,143 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<title>Traste • Estúdio de violão e guitarra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#192637;font:15px Arial,sans-serif}header{background:#fffefb;border-bottom:1px solid #dfdfd9}main,.bar{width:min(1160px,93%);margin:auto}.bar,.row,nav,button,.keys,.legend,.brand{display:flex;align-items:center;gap:10px}.bar{height:78px;gap:7%}.brand{font-size:27px;letter-spacing:-1.5px;font-weight:900}.brand svg{width:41px;height:44px}button,select{background:#fffefa;border:1px solid #dadbd7;border-radius:10px;font:600 14px Arial;color:inherit;cursor:pointer;padding:12px 16px;justify-content:center;min-height:43px}button:hover,select:hover{border-color:#f57339}svg{width:19px;height:19px;flex-shrink:0}nav{height:100%;gap:18px}nav button{height:100%;background:none;border:0;border-radius:0;color:#626972;position:relative}nav .on{color:#cd4914}nav .on:after{content:'';position:absolute;bottom:0;height:3px;background:#fa682b;width:100%}.right{margin-left:auto}.round{border-radius:50%;padding:11px}.row{justify-content:space-between;flex-wrap:wrap}main{padding:34px 0 70px}h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.6px}h2{font-size:22px;letter-spacing:-.7px}.primary{background:#ff7136;color:#18202c;border-color:transparent}.primary:hover{background:#ff8756}.keys{flex:1;gap:6px}.keys button{flex:1;padding:12px 5px;font-size:16px}.keys .on,.dark{color:white;background:#202e40;border-color:#202e40}.filters{margin:24px 0 20px;gap:16px}.filters select{width:22%;min-height:45px}.panel{background:#fffefa;color:#192637;border:1px solid #deded9;--tonic:#b61914;--note:#105685;border-radius:20px;padding:23px 26px 18px;box-shadow:0 4px 8px #1020300d}.identity{display:flex;align-items:center;gap:15px}.big{font-size:36px;font-weight:700;letter-spacing:-1px;color:var(--tonic)}.sub,small{color:#66707b;font-size:14px;font-weight:400}.panel small{color:#545e67;display:block;margin-top:4px}.switch{display:flex;background:#eeefed;padding:4px;border-radius:10px}.switch button{background:none;color:#495363;border:none;min-height:32px;padding:8px 13px;font-size:13px}.switch .on{background:#26394e;color:white;border-radius:7px}.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#aaa79f #f4f1ea;padding:15px 0 7px}.board{position:relative;min-width:740px;display:grid;grid-template-columns:46px repeat(12,1fr);background:linear-gradient(90deg,#f6f2e9 41px,#928d81 42px,#fff 45px,#dad7cf 49px,#9b8b77 50px,transparent 51px),url(maple.svg),linear-gradient(#efc99c,#ffe1b7 45%,#f7d3a9);box-shadow:inset 0 0 0 1px #7a512c38;overflow:hidden;border-radius:6px;margin-top:8px}.cell{position:relative;background:transparent;border:none;border-radius:0;min-height:44px;padding:0;border:0}.cell:before{content:'';position:absolute;width:100%;height:var(--h);background:linear-gradient(#fff,#e8e7e5 30%,#939597);box-shadow:0 1px 1px #51371766;z-index:1}.open:before{display:none}.open{border:none;color:#424951}.cell:hover{background:#ffffff55}.dot,.pin{display:grid;place-items:center;border-radius:50%;width:35px;height:35px;background:var(--note);color:white;position:relative;font-weight:700;font-size:15px}.dot{z-index:2;border:1.5px solid white;box-shadow:0 1px 2px #44220045}.root{background:var(--tonic);border-radius:35%}.pin{background:#906736;position:absolute;top:50%;width:14px;height:14px;transform:translate(-50%,-50%)}.nums{display:grid;grid-template-columns:46px repeat(12,1fr);text-align:center;color:#545e67;font-size:14px;font-weight:600;margin-top:10px}.legend{font-size:13px;gap:18px;color:#344557}.legend i{display:inline-block;border-radius:50%;width:11px;height:11px;margin-right:7px;background:var(--note)}.legend span:first-child i{background:var(--tonic);border-radius:35%}.foot{margin-top:10px}.panel button.arrow{color:#223446;background:white;border-color:#d9d8d4;padding:6px;min-height:32px}.group{display:flex;gap:8px;align-items:center}.cell:not(.open):after{content:"";position:absolute;top:0;bottom:0;right:0;width:6px;background:linear-gradient(90deg,#877661,#e7e3d6 41%,#b7aea0 65%,#786b59)}.cell:focus-visible{outline:3px solid #105685;outline-offset:-3px}.panel button.arrow:disabled{opacity:.4}.nums{min-width:740px}@media(max-width:680px){.nums{min-width:640px}}.section{margin:30px 0 15px}.link{background:none;border:none;color:#be4310;padding:6px}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.card{display:block;text-align:left;padding:16px;border-radius:14px}.card.selected{border:2px solid #f77741;padding:15px;background:#fff6ed}.card svg{width:100%;height:157px;margin-top:9px}.box,dialog{border:1px solid #deded9;background:#fffefa;border-radius:17px;padding:24px;margin-top:20px}dialog{margin:auto;max-width:min(460px,92%);color:inherit;line-height:1.6}dialog::backdrop{background:#111a2bbb}p{line-height:1.6;margin:10px 0}.meter{text-align:center;padding:32px 12px}.meter strong{display:block;font-size:68px}.track{max-width:460px;background:linear-gradient(90deg,#fed6b9 44%,#89d8ab 44% 56%,#fed6b9 56%);margin:26px auto;height:12px;border-radius:10px}.needle{background:#192637;width:4px;height:30px;position:relative;top:-9px;left:50%}.meter .group{justify-content:center;flex-wrap:wrap}.meter button{margin:6px 0}.progress{height:6px;background:#eae8e3;margin:14px 0}.progress div{background:#ff7136;height:100%}
+@media(max-width:850px){.bar{gap:10px}nav{gap:0}nav button{padding:9px}.cards{grid-template-columns:repeat(3,1fr)}.filters select{width:100%}.panel{padding:18px}.keys{min-width:100%}}
+@media(max-width:680px){.bar{height:auto;flex-wrap:wrap;padding-top:9px}nav{order:3;width:100%;justify-content:space-between}nav button{font-size:12px;flex-direction:column;gap:5px}.keys{display:grid;grid-template-columns:repeat(6,1fr)}main{padding-top:22px}.filters{margin:16px 0;gap:8px}.cards{grid-template-columns:repeat(2,1fr);gap:9px}.card{padding:10px}.card.selected{padding:9px}.panel{padding:15px}.legend{gap:10px;font-size:12px}.switch{width:100%}.switch button{flex:1}.title button{padding:10px}.title h1{font-size:24px}.box{padding:16px}.section{margin-top:18px}.board{min-width:640px}.foot{gap:14px}.card small{font-size:12px}}
+</style>
+<header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button class="right round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
+<main></main><dialog id=help><h2>Como estudar</h2><p>Escolha uma tônica e um tipo. A 1ª corda (Mi agudo) fica em cima. A casa 0 indica corda solta. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.0.0 · código aberto (MIT)</small></p><button class=primary onclick="help.close()">Entendi</button></dialog>
+<script>
+const $=s=>document.querySelector(s), arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),join=(n,f)=>arr(n,f).join('')
+const paths=['M4 4h16v16H4zM9 4v16m6-16v16M4 10h16M4 15h16','M3 19h5v-5h5V9h5V4h3','M9 4a4 4 0 0 0-5 5q-5 4 0 8a4 4 0 0 0 8 1V6a3 3 0 0 0-3-2m6 0a4 4 0 0 1 5 5q5 4 0 8a4 4 0 0 1-8 1M4 9q4 0 4 4m12-4q-4 0-4 4','M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4','M6 4v16l13-8z','M15 5l-7 7 7 7','M9 5l7 7-7 7','M4 12h16m-6-6 6 6-6 6']
+function icon(i){return '<svg viewBox="0 0 24 24" fill="'+(i==4?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
+const names='C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' '),pt='Dó Dó♯ Ré Mi♭ Mi Fá Fá♯ Sol Lá♭ Lá Si♭ Si'.split(' '),strings=[40,45,50,55,59,64]
+const chords=[['Maior','',0,4,7],['Menor','m',0,3,7],['Sétima dominante','7',0,4,7,10],['Maior com 7ª maior','7M',0,4,7,11],['Menor com 7ª','m7',0,3,7,10],['Diminuto','dim',0,3,6],['Aumentado','aug',0,4,8],['Suspenso 2','sus2',0,2,7],['Suspenso 4','sus4',0,5,7],['Sexta','6',0,4,7,9],['Menor com sexta','m6',0,3,7,9],['Meio diminuto','m7♭5',0,3,6,10]]
+const scales=[['Maior','',0,2,4,5,7,9,11],['Menor natural','',0,2,3,5,7,8,10],['Menor harmônica','',0,2,3,5,7,8,11],['Menor melódica ascendente','',0,2,3,5,7,9,11],['Pentatônica maior','',0,2,4,7,9],['Pentatônica menor','',0,3,5,7,10],['Blues menor','',0,3,5,6,7,10],['Blues maior','',0,2,3,4,7,9]]
+let tab=0,key=0,c=0,s=0,start=0,pos=-1,shapes=[],audio,seq=0,task,mode=0,miss=false,last='',tuner=false,stream,aim=-1
+const type=()=>tab==1?scales[s]:chords[c],notes=()=>type().slice(2).map(i=>(i+key)%12),symbol=()=>names[key]+type()[1]
+function positions(){
+let list=[],seen=new Set()
+function add(a){
+let used=a.flatMap((f,i)=>f<0?[]:[(strings[i]+f)%12]),frets=a.filter(f=>f>0),lo=Math.min(...frets),hi=Math.max(...frets)
+if(!notes().every(n=>used.includes(n))||used.some(n=>!notes().includes(n))||seen.has(a+'')||hi>24||hi-lo>3)return
+let fingers=frets.filter(f=>f!=lo).length+1
+if(a.slice(a.indexOf(lo),a.lastIndexOf(lo)).includes(0))fingers+=frets.filter(f=>f==lo).length-1; if(fingers>4||fingers==4&&frets.length>4&&a.includes(0))return
+seen.add(a+'');list.push({a,lo,hi,score:used.length*6+(used[0]==key?13:0)-fingers*2-(hi-lo)*2})
+}
+for(let [base,pattern] of [[0,'x32010'],[2,'xx0232'],[4,'022100'],[7,'320003'],[9,'x02220'],[9,'x02210'],[4,'022000'],[2,'xx0231']]){
+for(let d=(key-base+12)%12;d<=24;d+=12)add([...pattern].map(x=>x=='x'?-1:+x+d))}
+for(let b=0;b<=21;b++)for(let low=0;low<=3;low++){
+function search(i,a){
+if(a.length-low>=3)add(a.concat(Array(6-i).fill(-1)))
+if(i==6)return
+for(let f=b;f<=b+(b?3:4);f++)if(notes().includes((strings[i]+f)%12))search(i+1,[...a,f])
+}search(low,Array(low).fill(-1))}
+let out=[]
+for(let b=1;b<=24;b++){let x=list.filter(x=>x.lo==b).sort((a,b)=>b.score-a.score)[0];if(x)out.push(x)}
+return out}
+function diagram({a,lo,hi}){
+let base=hi<=4?1:lo
+return '<svg viewBox="0 0 158 160" stroke="#81909c" fill="none">'+join(5,i=>'<path stroke-width="'+(!i&&base==1?4:1)+'" d="M24 '+(24+i*29)+'h115"/>')+join(6,i=>'<path d="M'+(24+23*i)+' 24v116"/>')+'<g fill="#253346" stroke="none" font-size="12" text-anchor="middle">'+(base>1?'<text x="10" y="42">'+base+'ª</text>':'')+a.map((f,i)=>{
+let x=24+i*23,y=39+(f-base)*29,n=(strings[i]+f)%12
+return f<1?'<text x="'+x+'" y="15">'+(f?'×':'○')+'</text>':'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(n==key?'#b61914':'#105685')+'"/><text x="'+x+'" y="'+(y+4)+'" fill="white" font-size="10">'+names[n]+'</text>'}).join('')+'</g></svg>'}
+function tone(m,d=0){
+audio??=new AudioContext();audio.resume()
+let t=audio.currentTime+d
+;[1,.38,.15,.07].forEach((v,i)=>{let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=440*2**((m-69)/12)*(i+1);o.connect(g).connect(audio.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.095*v,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+2/(1+i*.4));o.start(t);o.stop(t+2.1)})}
+function listen(){
+if(tab==1){let a=type().slice(2);[...a,12,...a.reverse()].forEach((v,i)=>tone(48+key+v,i*.32))}
+else shapes[Math.max(pos,0)].a.forEach((f,i)=>{if(f>=0)tone(strings[i]+f,i*.055)})}
+function change(){pos=-1;start=0;task=null;last='';render()}
+function go(i){stop();tab=i;change()}
+function choose(i){pos=i;start=i<0?0:shapes[i].hi<=12?0:Math.min(12,shapes[i].lo-1);render();let e=$('.scroll');if(e)e.scrollLeft=i<0?0:Math.max(0,(shapes[i].lo-start-3)*50)}
+function map(){
+let a=shapes[pos]?.a
+return '<div class=scroll><div class=board>'+[3,5,7,9,12,15,17,19,21,24].filter(f=>f>start&&f<=start+12).map(f=>(f%12?[50]:[33.33,66.67]).map(t=>'<i class=pin style="top:'+t+'%;left:calc(46px + (100% - 46px) * '+((f-start-.5)/12)+')"></i>').join('')).join('')+join(6,r=>join(13,j=>{
+let i=5-r,f=j?start+j:0,n=(strings[i]+f)%12,show=tab==2?task.found.includes(i+','+f):a?a[i]==f:notes().includes(n)
+return '<button aria-label="'+(r+1)+'ª corda, casa '+f+'" class="cell '+(j?'':'open')+'" style="--h:'+(1.5+r*.8)+'px" onclick="hit('+i+','+f+',this)">'+(show?'<span class="dot '+(n==key?'root':'')+'">'+names[n]+'</span>':j?'':a&&a[i]<0?'×':names[n])+'</button>'}))+ '</div><div class=nums><span>0</span>'+join(12,j=>'<span>'+(start+j+1)+'</span>')+'</div></div>'}
+function pager(){return '<div class=group><button class=arrow aria-label="Voltar casas" onclick="start=Math.max(0,start-6);render()" '+(!start?'disabled':'')+'>'+icon(5)+'</button><small>Casas '+(start+1)+' – '+(start+12)+'</small><button class=arrow aria-label="Avançar casas" onclick="start=Math.min(12,start+6);render()" '+(start==12?'disabled':'')+'>'+icon(6)+'</button></div>'}
+function render(){
+$('nav').innerHTML=['Acordes','Escalas','Treino','Afinador'].map((x,i)=>'<button class="'+(tab==i?'on':'')+'" onclick="go('+i+')">'+icon(i)+x+'</button>').join('')
+let title=['Dicionário de acordes','Escalas','Treino de memória','Afinador'][tab]
+let h='<div class="row title"><h1>'+title+'</h1>'+(tab<2?'<button class=primary onclick="listen()">'+icon(4)+'Ouvir'+(innerWidth>680?tab?' escala':' acorde':'')+'</button>':'')+'</div>'
+if(tab==3){$('main').innerHTML=h+tune();return}
+if(tab!=1)shapes=positions()
+h+='<div class="row filters"><div class=keys>'+names.map((x,i)=>'<button onclick="key='+i+';change()" class="'+(key==i?'on':'')+'">'+x+'</button>').join('')+'</div><select aria-label="Tipo" onchange="'+(tab==1?'s':'c')+'=+this.value;change()">'+(tab==1?scales:chords).map((x,i)=>'<option value="'+i+'" '+(x==type()?'selected':'')+'>'+x[0]+'</option>').join('')+'</select></div>'
+if(tab==2){$('main').innerHTML=h+training();return}
+h+='<section class=panel><div class=row><div class=identity><div class=big>'+symbol()+'</div><div><h2>'+pt[key]+' '+type()[0].toLowerCase()+'</h2><small>'+notes().map(n=>names[n]).join('  ·  ')+'</small></div></div>'+(tab?'':'<div class=switch><button class="'+(pos<0?'on':'')+'" onclick="choose(-1)">Braço inteiro</button><button class="'+(pos>=0?'on':'')+'" onclick="choose(Math.max(0,pos))">Posição '+(Math.max(0,pos)+1)+'</button></div>')+'</div>'+map()+'<div class="row foot"><div class=legend><span><i></i>Tônica</span><span><i></i>Outras notas</span><span id=heard></span></div>'+pager()+'</div></section>'
+if(!tab)h+='<div class="row section"><h2>Posições de '+symbol()+'</h2><button class=link onclick="go(2)">Treinar acorde '+icon(7)+'</button></div><div class=cards>'+shapes.map((x,i)=>'<button class="card '+(pos==i?'selected':'')+'" onclick="choose('+i+');listen();$(\'.panel\').scrollIntoView({block:\'nearest\'})"><div class=row>Posição '+(i+1)+'<small>'+x.lo+'ª casa</small></div>'+diagram(x)+'</button>').join('')+'</div>'
+else h+='<h2 class=section>Notas da escala</h2><div class="row keys" style="display:flex;flex-wrap:wrap">'+notes().map((n,i)=>'<button onclick="tone('+(48+key+type()[i+2])+')">'+names[n]+' <small>'+pt[n]+'</small></button>').join('')+'</div><p>Comece na tônica vermelha. Toque as notas na ordem acima e volte pelo caminho inverso.</p>'
+$('main').innerHTML=h}
+let points={}
+try{points=JSON.parse(localStorage.traste||'{}')}catch{}
+const id=()=>symbol()+'-'+mode,score=()=>points[id()]||0,pick=a=>a[Math.floor(Math.random()*a.length)]
+function training(){
+let level=Math.min(3,1+Math.floor(score()/5)),max=[0,5,12,24][level]
+if(!task){
+miss=false
+let pool=[]
+strings.forEach((m,i)=>{for(let f=0;f<=max;f++)if((mode?notes():[key]).includes((m+f)%12))pool.push([i,f])})
+let [i,f]=pick(pool),n=(strings[i]+f)%12
+let opts=shapes.filter(x=>x.hi<=max),shape=pick(opts.length?opts:[shapes[0]])
+start=mode==2?Math.max(0,shape.hi-12):f>12?12:0
+let targets=mode==2?shape.a.flatMap((v,k)=>v<0?[]:[k+','+v]):[i+','+f]
+task={targets,found:[],shape,q:mode==2?'Monte '+symbol()+' de memória': 'Encontre '+names[n]+' na '+(6-i)+'ª corda'+(f==0?' (solta)':f==12?' (pressionada)':''),peek:mode==2,done:false}
+}
+return '<div class=row><select aria-label="Exercício" onchange="mode=+this.value;change()">'+['1 · Localize a tônica','2 · Notas do acorde','3 · Monte o acorde'].map((v,i)=>'<option value="'+i+'" '+(mode==i?'selected':'')+'>'+v+'</option>').join('')+'</select><b>Nível '+level+' de 3 · '+score()+' acertos</b></div><div class=progress><div style="width:'+Math.min(100,score()*10)+'%"></div></div><section class=panel><div class=row><h2>'+task.q+'</h2><small>Casas '+(start?start+1:0)+' a '+(mode==2?Math.max(task.shape.hi,Math.min(max,start+12)):Math.min(max,start+12))+'</small></div>'+(task.peek?'<p>Memorize as cordas e as casas. Depois, marque cada nota no braço, inclusive as cordas soltas.</p><div class=card style="width:190px;background:white;margin:14px auto;border-radius:14px">'+diagram(task.shape)+'</div><button class=primary onclick="task.peek=false;render()">Esconder e praticar</button>':map()+'<div class=row><span id=msg aria-live=polite>'+(last||'Toque na casa correta.')+'</span><button id=next onclick="advance()">'+(task.done?'Próximo':'Mostrar resposta')+'</button></div>')+'</section><p class=sub>Conte as cordas de cima para baixo. Cada 5 acertos sem ajuda ampliam a região de estudo, até a 24ª casa.</p>'}
+function advance(){
+if(task.done){task=null;last='';render();return}
+miss=true;task.found=task.targets.slice();task.done=true;last='Observe as notas marcadas e tente outra vez.';render()}
+function hit(i,f,el){
+tone(strings[i]+f)
+if(tab!=2){$('#heard').textContent=names[(strings[i]+f)%12]+' · '+(6-i)+'ª corda';return}
+if(task.done)return
+let k=i+','+f
+if(task.found.includes(k))return
+if(!task.targets.includes(k)){miss=true;$('#msg').textContent='Você tocou '+names[(strings[i]+f)%12]+' na '+(6-i)+'ª corda. Tente de novo.';return}
+task.found.push(k)
+task.done=task.found.length==task.targets.length
+if(task.done&&!miss){points[id()]=score()+1;try{localStorage.traste=JSON.stringify(points)}catch{}}
+last=task.done?miss?'Conseguiu! Agora tente sem ajuda.':'Acertou!':'Correto! Faltam '+(task.targets.length-task.found.length)+' notas.'
+let x=$('.scroll').scrollLeft;render();$('.scroll').scrollLeft=x}
+function tune(){return '<p>Afinação padrão · Lá = 440 Hz</p><section class="box meter"><div class=group><button class="'+(aim<0?'dark':'')+'" onclick="aim=-1;render()">Auto</button>'+strings.map((m,i)=>'<button class="'+(aim==i?'dark':'')+'" onclick="aim='+i+';if(!tuner)tone('+m+');render()">'+(6-i)+'ª '+names[m%12]+'</button>').join('')+'</div><strong id=pitch>—</strong><div id=hz>— Hz</div><div class=track><div class=needle></div></div><p id=status>'+(tuner?'Toque uma corda por vez.':'Escolha uma corda para ouvir o som de referência.')+'</p><button style="margin:20px auto" class=primary onclick="mic()">'+icon(3)+(tuner?'Desligar microfone':'Ativar microfone')+'</button><small>O áudio é analisado no seu dispositivo.</small></section>'}
+function detect(a,sr){
+let power=0;for(let v of a)power+=v*v
+if(power/a.length<.00002)return 0
+let older=0,prev=0,best=0,lag=0
+for(let k=Math.floor(sr/420);k<=sr/65;k++){
+let x=0,y=0;for(let j=0;j<2048;j+=2){x+=a[j]*a[j+k];y+=a[j]**2+a[j+k]**2}
+let r=2*x/y
+if(prev>.89&&r<prev&&prev>=best)return sr/(k-1+0.5*(older-r)/(older-2*prev+r||1))
+if(r>best){best=r;lag=k}older=prev;prev=r}
+return best>.72?sr/lag:0}
+function stop(){tuner=false;seq++;stream?.getTracks().forEach(t=>t.stop())}
+async function mic(){
+if(tuner){stop();render();return}
+let token=++seq
+try{
+audio??=new AudioContext();await audio.resume()
+let st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+if(token!=seq){st.getTracks().forEach(t=>t.stop());return}
+stream=st;tuner=true;render()
+let an=audio.createAnalyser();an.fftSize=8192;audio.createMediaStreamSource(st).connect(an)
+let a=new Float32Array(8192)
+function tick(){
+if(token!=seq)return
+an.getFloatTimeDomainData(a);let f=detect(a,audio.sampleRate)
+let m=69+12*Math.log2(f/440),target=aim<0?strings.reduce((x,y)=>Math.abs(x-m)<Math.abs(y-m)?x:y):strings[aim],d=Math.round((m-target)*100)
+$('#pitch').textContent=f?names[target%12]+' '+(Math.floor(target/12)-1):'—'
+$('#hz').textContent=f?f.toFixed(1)+' Hz · '+(d>0?'+':'')+d+' cents':'— Hz'
+$('.needle').style.left=(f?50+Math.max(-50,Math.min(50,d)):50)+'%'
+$('#status').textContent=!f?'Toque uma corda por vez.':Math.abs(d)<=5?'Afinada!':Math.abs(d)>100?'Confira a corda selecionada.':d<0?'Som grave · suba o tom':'Som agudo · desça o tom'
+setTimeout(tick,110)}
+tick()
+}catch{if(token==seq){stop();render();$('#status').textContent='Microfone indisponível. Verifique a permissão ou ouça as cordas acima.'}}}
+window.addEventListener('pagehide',stop);render()
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Modo offline indisponível',e))
+}
+</script></html>

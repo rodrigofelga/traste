@@ -1,5 +1,5 @@
 const prefix='traste:'+self.registration.scope+':'
-const version=prefix+'1.0.0'
+const version=prefix+'1.0.2'
 const files=['./','./index.html','./maple.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png']
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(files))))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

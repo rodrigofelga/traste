@@ -1,6 +1,6 @@
 # Traste | Violão e guitarra
 
-App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.0.0
+App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.0.2
 
 Dicionário de acordes, escalas, treino progressivo e afinador em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
 
@@ -10,7 +10,7 @@ Abra esta pasta no VS Code. Para uma prévia simples, abra docs/index.html no na
 
     py -m http.server 8080 --bind 127.0.0.1 --directory docs
 
-Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também node test.cjs na raiz. Não é necessário npm install.
+Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz node test.cjs, node test-audio.cjs e node test-quiet.cjs. Não é necessário npm install.
 
 ## Publicar pelo GitHub Desktop
 
@@ -24,7 +24,7 @@ Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o 
 
 Abra o endereço HTTPS do Pages. No iPhone, use Safari → Compartilhar → Adicionar à Tela de Início e ative Abrir como App da Web se disponível. No Android, use o menu do Chrome → Adicionar à tela inicial → Instalar. Abra pelo ícone com internet uma vez, aguarde o carregamento, feche e reabra em modo avião para testar o cache.
 
-O afinador precisa da permissão do microfone. O áudio é processado localmente. Os acertos ficam no armazenamento local do navegador. O novo endereço começa sem o histórico do site anterior e não há sincronização entre dispositivos. Limpar os dados do site pode remover os acertos e o cache.
+O som começa desligado: ative Som na barra superior para ouvir notas e acordes. O afinador precisa da permissão do microfone e funciona com o som desligado. O áudio é processado localmente. Os acertos ficam no armazenamento local do navegador. O novo endereço começa sem o histórico do site anterior e não há sincronização entre dispositivos. Limpar os dados do site pode remover os acertos e o cache.
 
 ## Versões
 

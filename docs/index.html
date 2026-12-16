@@ -7,9 +7,19 @@
 *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#192637;font:15px Arial,sans-serif}header{background:#fffefb;border-bottom:1px solid #dfdfd9}main,.bar{width:min(1160px,93%);margin:auto}.bar,.row,nav,button,.keys,.legend,.brand{display:flex;align-items:center;gap:10px}.bar{height:78px;gap:7%}.brand{font-size:27px;letter-spacing:-1.5px;font-weight:900}.brand svg{width:41px;height:44px}button,select{background:#fffefa;border:1px solid #dadbd7;border-radius:10px;font:600 14px Arial;color:inherit;cursor:pointer;padding:12px 16px;justify-content:center;min-height:43px}button:hover,select:hover{border-color:#f57339}svg{width:19px;height:19px;flex-shrink:0}nav{height:100%;gap:18px}nav button{height:100%;background:none;border:0;border-radius:0;color:#626972;position:relative}nav .on{color:#cd4914}nav .on:after{content:'';position:absolute;bottom:0;height:3px;background:#fa682b;width:100%}.right{margin-left:auto}.round{border-radius:50%;padding:11px}.row{justify-content:space-between;flex-wrap:wrap}main{padding:34px 0 70px}h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.6px}h2{font-size:22px;letter-spacing:-.7px}.primary{background:#ff7136;color:#18202c;border-color:transparent}.primary:hover{background:#ff8756}.keys{flex:1;gap:6px}.keys button{flex:1;padding:12px 5px;font-size:16px}.keys .on,.dark{color:white;background:#202e40;border-color:#202e40}.filters{margin:24px 0 20px;gap:16px}.filters select{width:22%;min-height:45px}.panel{background:#fffefa;color:#192637;border:1px solid #deded9;--tonic:#b61914;--note:#105685;border-radius:20px;padding:23px 26px 18px;box-shadow:0 4px 8px #1020300d}.identity{display:flex;align-items:center;gap:15px}.big{font-size:36px;font-weight:700;letter-spacing:-1px;color:var(--tonic)}.sub,small{color:#66707b;font-size:14px;font-weight:400}.panel small{color:#545e67;display:block;margin-top:4px}.switch{display:flex;background:#eeefed;padding:4px;border-radius:10px}.switch button{background:none;color:#495363;border:none;min-height:32px;padding:8px 13px;font-size:13px}.switch .on{background:#26394e;color:white;border-radius:7px}.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#aaa79f #f4f1ea;padding:15px 0 7px}.board{position:relative;min-width:740px;display:grid;grid-template-columns:46px repeat(12,1fr);background:linear-gradient(90deg,#f6f2e9 41px,#928d81 42px,#fff 45px,#dad7cf 49px,#9b8b77 50px,transparent 51px),url(maple.svg),linear-gradient(#efc99c,#ffe1b7 45%,#f7d3a9);box-shadow:inset 0 0 0 1px #7a512c38;overflow:hidden;border-radius:6px;margin-top:8px}.cell{position:relative;background:transparent;border:none;border-radius:0;min-height:44px;padding:0;border:0}.cell:before{content:'';position:absolute;width:100%;height:var(--h);background:linear-gradient(#fff,#e8e7e5 30%,#939597);box-shadow:0 1px 1px #51371766;z-index:1}.open:before{display:none}.open{border:none;color:#424951}.cell:hover{background:#ffffff55}.dot,.pin{display:grid;place-items:center;border-radius:50%;width:35px;height:35px;background:var(--note);color:white;position:relative;font-weight:700;font-size:15px}.dot{z-index:2;border:1.5px solid white;box-shadow:0 1px 2px #44220045}.root{background:var(--tonic);border-radius:35%}.pin{background:#906736;position:absolute;top:50%;width:14px;height:14px;transform:translate(-50%,-50%)}.nums{display:grid;grid-template-columns:46px repeat(12,1fr);text-align:center;color:#545e67;font-size:14px;font-weight:600;margin-top:10px}.legend{font-size:13px;gap:18px;color:#344557}.legend i{display:inline-block;border-radius:50%;width:11px;height:11px;margin-right:7px;background:var(--note)}.legend span:first-child i{background:var(--tonic);border-radius:35%}.foot{margin-top:10px}.panel button.arrow{color:#223446;background:white;border-color:#d9d8d4;padding:6px;min-height:32px}.group{display:flex;gap:8px;align-items:center}.cell:not(.open):after{content:"";position:absolute;top:0;bottom:0;right:0;width:6px;background:linear-gradient(90deg,#877661,#e7e3d6 41%,#b7aea0 65%,#786b59)}.cell:focus-visible{outline:3px solid #105685;outline-offset:-3px}.panel button.arrow:disabled{opacity:.4}.nums{min-width:740px}@media(max-width:680px){.nums{min-width:640px}}.section{margin:30px 0 15px}.link{background:none;border:none;color:#be4310;padding:6px}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.card{display:block;text-align:left;padding:16px;border-radius:14px}.card.selected{border:2px solid #f77741;padding:15px;background:#fff6ed}.card svg{width:100%;height:157px;margin-top:9px}.box,dialog{border:1px solid #deded9;background:#fffefa;border-radius:17px;padding:24px;margin-top:20px}dialog{margin:auto;max-width:min(460px,92%);color:inherit;line-height:1.6}dialog::backdrop{background:#111a2bbb}p{line-height:1.6;margin:10px 0}.meter{text-align:center;padding:32px 12px}.meter strong{display:block;font-size:68px}.track{max-width:460px;background:linear-gradient(90deg,#fed6b9 44%,#89d8ab 44% 56%,#fed6b9 56%);margin:26px auto;height:12px;border-radius:10px}.needle{background:#192637;width:4px;height:30px;position:relative;top:-9px;left:50%}.meter .group{justify-content:center;flex-wrap:wrap}.meter button{margin:6px 0}.progress{height:6px;background:#eae8e3;margin:14px 0}.progress div{background:#ff7136;height:100%}
 @media(max-width:850px){.bar{gap:10px}nav{gap:0}nav button{padding:9px}.cards{grid-template-columns:repeat(3,1fr)}.filters select{width:100%}.panel{padding:18px}.keys{min-width:100%}}
 @media(max-width:680px){.bar{height:auto;flex-wrap:wrap;padding-top:9px}nav{order:3;width:100%;justify-content:space-between}nav button{font-size:12px;flex-direction:column;gap:5px}.keys{display:grid;grid-template-columns:repeat(6,1fr)}main{padding-top:22px}.filters{margin:16px 0;gap:8px}.cards{grid-template-columns:repeat(2,1fr);gap:9px}.card{padding:10px}.card.selected{padding:9px}.panel{padding:15px}.legend{gap:10px;font-size:12px}.switch{width:100%}.switch button{flex:1}.title button{padding:10px}.title h1{font-size:24px}.box{padding:16px}.section{margin-top:18px}.board{min-width:640px}.foot{gap:14px}.card small{font-size:12px}}
+
+.bar{gap:16px}
+#soundToggle{padding:9px 12px;white-space:nowrap;gap:8px;border-radius:25px;color:#465260}
+#soundToggle i{width:32px;height:19px;border-radius:20px;background:#78828c;display:block;padding:3px}
+#soundToggle i:after{content:'';display:block;width:13px;height:13px;background:white;border-radius:50%}
+#soundToggle[aria-checked=true] i{background:#147151}
+#soundToggle[aria-checked=true] i:after{transform:translateX(13px)}
+body:not(.audible) .requiresSound{display:none}
+@media(max-width:960px){nav{gap:0}nav button{padding:8px}.bar{gap:8px}}
+@media(min-width:681px) and (max-width:815px){nav button{flex-direction:column;gap:4px}}
 </style>
-<header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button class="right round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
-<main></main><dialog id=help><h2>Como estudar</h2><p>Escolha uma tônica e um tipo. A 1ª corda (Mi agudo) fica em cima. A casa 0 indica corda solta. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.0.0 · código aberto (MIT)</small></p><button class=primary onclick="help.close()">Entendi</button></dialog>
+<header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button id="soundToggle" class="right" role="switch" aria-checked="false" onclick="toggleSound(this)">Som<i aria-hidden="true"></i></button><button class="round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
+<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="tone(69);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda (Mi agudo) fica em cima. A casa 0 indica corda solta. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.0.2 · código aberto (MIT)</small></p><button class=primary onclick="help.close()">Entendi</button></dialog>
 <script>
 const $=s=>document.querySelector(s), arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),join=(n,f)=>arr(n,f).join('')
 const paths=['M4 4h16v16H4zM9 4v16m6-16v16M4 10h16M4 15h16','M3 19h5v-5h5V9h5V4h3','M9 4a4 4 0 0 0-5 5q-5 4 0 8a4 4 0 0 0 8 1V6a3 3 0 0 0-3-2m6 0a4 4 0 0 1 5 5q5 4 0 8a4 4 0 0 1-8 1M4 9q4 0 4 4m12-4q-4 0-4 4','M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4','M6 4v16l13-8z','M15 5l-7 7 7 7','M9 5l7 7-7 7','M4 12h16m-6-6 6 6-6 6']
@@ -19,7 +29,13 @@ const chords=[['Maior','',0,4,7],['Menor','m',0,3,7],['Sétima dominante','7',0,
 const scales=[['Maior','',0,2,4,5,7,9,11],['Menor natural','',0,2,3,5,7,8,10],['Menor harmônica','',0,2,3,5,7,8,11],['Menor melódica ascendente','',0,2,3,5,7,9,11],['Pentatônica maior','',0,2,4,7,9],['Pentatônica menor','',0,3,5,7,10],['Blues menor','',0,3,5,6,7,10],['Blues maior','',0,2,3,4,7,9]]
 let tab=0,key=0,c=0,s=0,start=0,pos=-1,shapes=[],audio,seq=0,task,mode=0,miss=false,last='',tuner=false,stream,aim=-1
 const type=()=>tab==1?scales[s]:chords[c],notes=()=>type().slice(2).map(i=>(i+key)%12),symbol=()=>names[key]+type()[1]
+const chordCache=new Map()
 function positions(){
+ const id=key+':'+c
+ if(!chordCache.has(id))chordCache.set(id,buildPositions())
+ return chordCache.get(id)
+}
+function buildPositions(){
 let list=[],seen=new Set()
 function add(a){
 let used=a.flatMap((f,i)=>f<0?[]:[(strings[i]+f)%12]),frets=a.filter(f=>f>0),lo=Math.min(...frets),hi=Math.max(...frets)
@@ -44,13 +60,85 @@ let base=hi<=4?1:lo
 return '<svg viewBox="0 0 158 160" stroke="#81909c" fill="none">'+join(5,i=>'<path stroke-width="'+(!i&&base==1?4:1)+'" d="M24 '+(24+i*29)+'h115"/>')+join(6,i=>'<path d="M'+(24+23*i)+' 24v116"/>')+'<g fill="#253346" stroke="none" font-size="12" text-anchor="middle">'+(base>1?'<text x="10" y="42">'+base+'ª</text>':'')+a.map((f,i)=>{
 let x=24+i*23,y=39+(f-base)*29,n=(strings[i]+f)%12
 return f<1?'<text x="'+x+'" y="15">'+(f?'×':'○')+'</text>':'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(n==key?'#b61914':'#105685')+'"/><text x="'+x+'" y="'+(y+4)+'" fill="white" font-size="10">'+names[n]+'</text>'}).join('')+'</g></svg>'}
-function tone(m,d=0){
-audio??=new AudioContext();audio.resume()
-let t=audio.currentTime+d
-;[1,.38,.15,.07].forEach((v,i)=>{let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=440*2**((m-69)/12)*(i+1);o.connect(g).connect(audio.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.095*v,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+2/(1+i*.4));o.start(t);o.stop(t+2.1)})}
+let soundEnabled=false
+const waves=new Map()
+function toggleSound(button){
+ soundEnabled=!soundEnabled
+ button.setAttribute('aria-checked',String(soundEnabled))
+ document.body.classList.toggle('audible',soundEnabled)
+ if(!soundEnabled){
+  silence()
+  document.getElementById('soundInfo').textContent=''
+ }
+}
+let player,clipUrl,playId=0,backupCtx
+function makeWave(events){
+ const rate=24000,len=Math.ceil((Math.max(...events.map(e=>e[1]))+1.65)*rate)
+ const samples=new Float32Array(len)
+ for(const [m,delay] of events){
+  const start=Math.round(delay*rate),step=2*Math.PI*440*2**((m-69)/12)/rate
+  for(let j=0;j<rate*1.65;j++){
+   const t=j/rate,x=j*step
+   samples[start+j]+=Math.min(1,t*180)*Math.exp(-3.3*t)*Math.min(1,(1.65-t)*50)*
+    (Math.sin(x)+.45*Math.sin(2*x)+.27*Math.sin(3*x)+.12*Math.sin(4*x))
+  }
+ }
+ let peak=.01
+ for(const value of samples)peak=Math.max(peak,Math.abs(value))
+ const buf=new ArrayBuffer(44+len*2),v=new DataView(buf)
+ function label(k,s){for(let i=0;i<s.length;i++)v.setUint8(k+i,s.charCodeAt(i))}
+ label(0,'RIFF');v.setUint32(4,36+len*2,true);label(8,'WAVEfmt ')
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true)
+ v.setUint32(24,rate,true);v.setUint32(28,2*rate,true);v.setUint16(32,2,true)
+ v.setUint16(34,16,true);label(36,'data');v.setUint32(40,len*2,true)
+ for(let i=0;i<len;i++)v.setInt16(44+2*i,Math.round(28000*samples[i]/peak),true)
+ return buf
+}
+function silence(){
+ playId++
+ player?.pause()
+ if(clipUrl){URL.revokeObjectURL(clipUrl);clipUrl=null}
+ if(backupCtx){backupCtx.close().catch(()=>{});backupCtx=null}
+}
+async function playNotes(events){
+ if(!soundEnabled)return
+ silence()
+ const id=playId,notice=document.getElementById('soundInfo')
+ const show=text=>{if(notice&&id===playId)notice.textContent=text}
+ show('')
+ const cacheKey=JSON.stringify(events)
+ if(!waves.has(cacheKey)){
+  if(waves.size>=16)waves.delete(waves.keys().next().value)
+  waves.set(cacheKey,makeWave(events))
+ }
+ const wav=waves.get(cacheKey)
+ try{
+  player??=new Audio()
+  player.muted=false
+  clipUrl=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}))
+  player.src=clipUrl
+  await player.play()
+ }catch{
+  if(id!==playId)return
+  try{
+   const ctx=backupCtx=new (window.AudioContext||window.webkitAudioContext)()
+   await ctx.resume()
+   const src=ctx.createBufferSource()
+   src.buffer=await ctx.decodeAudioData(wav.slice(0))
+   if(id!==playId)return
+   src.connect(ctx.destination);src.start()
+  }catch{show('Som bloqueado. Abra o link no Safari ou Chrome, permita o áudio e toque novamente.')}
+ }
+}
+function tone(m){if(!soundEnabled)return;return playNotes([[m,0]])}
 function listen(){
-if(tab==1){let a=type().slice(2);[...a,12,...a.reverse()].forEach((v,i)=>tone(48+key+v,i*.32))}
-else shapes[Math.max(pos,0)].a.forEach((f,i)=>{if(f>=0)tone(strings[i]+f,i*.055)})}
+ if(!soundEnabled)return
+ if(tab==1){
+  const a=type().slice(2)
+  return playNotes([...a,12,...a.reverse()].map((v,i)=>[48+key+v,i*.32]))
+ }
+ return playNotes(shapes[Math.max(pos,0)].a.flatMap((f,i)=>f<0?[]:[[strings[i]+f,i*.055]]))
+}
 function change(){pos=-1;start=0;task=null;last='';render()}
 function go(i){stop();tab=i;change()}
 function choose(i){pos=i;start=i<0?0:shapes[i].hi<=12?0:Math.min(12,shapes[i].lo-1);render();let e=$('.scroll');if(e)e.scrollLeft=i<0?0:Math.max(0,(shapes[i].lo-start-3)*50)}
@@ -63,7 +151,7 @@ function pager(){return '<div class=group><button class=arrow aria-label="Voltar
 function render(){
 $('nav').innerHTML=['Acordes','Escalas','Treino','Afinador'].map((x,i)=>'<button class="'+(tab==i?'on':'')+'" onclick="go('+i+')">'+icon(i)+x+'</button>').join('')
 let title=['Dicionário de acordes','Escalas','Treino de memória','Afinador'][tab]
-let h='<div class="row title"><h1>'+title+'</h1>'+(tab<2?'<button class=primary onclick="listen()">'+icon(4)+'Ouvir'+(innerWidth>680?tab?' escala':' acorde':'')+'</button>':'')+'</div>'
+let h='<div class="row title"><h1>'+title+'</h1>'+(tab<2?'<button class="primary requiresSound" onclick="listen()">'+icon(4)+'Ouvir'+(innerWidth>680?tab?' escala':' acorde':'')+'</button>':'')+'</div>'
 if(tab==3){$('main').innerHTML=h+tune();return}
 if(tab!=1)shapes=positions()
 h+='<div class="row filters"><div class=keys>'+names.map((x,i)=>'<button onclick="key='+i+';change()" class="'+(key==i?'on':'')+'">'+x+'</button>').join('')+'</div><select aria-label="Tipo" onchange="'+(tab==1?'s':'c')+'=+this.value;change()">'+(tab==1?scales:chords).map((x,i)=>'<option value="'+i+'" '+(x==type()?'selected':'')+'>'+x[0]+'</option>').join('')+'</select></div>'
@@ -103,7 +191,7 @@ task.done=task.found.length==task.targets.length
 if(task.done&&!miss){points[id()]=score()+1;try{localStorage.traste=JSON.stringify(points)}catch{}}
 last=task.done?miss?'Conseguiu! Agora tente sem ajuda.':'Acertou!':'Correto! Faltam '+(task.targets.length-task.found.length)+' notas.'
 let x=$('.scroll').scrollLeft;render();$('.scroll').scrollLeft=x}
-function tune(){return '<p>Afinação padrão · Lá = 440 Hz</p><section class="box meter"><div class=group><button class="'+(aim<0?'dark':'')+'" onclick="aim=-1;render()">Auto</button>'+strings.map((m,i)=>'<button class="'+(aim==i?'dark':'')+'" onclick="aim='+i+';if(!tuner)tone('+m+');render()">'+(6-i)+'ª '+names[m%12]+'</button>').join('')+'</div><strong id=pitch>—</strong><div id=hz>— Hz</div><div class=track><div class=needle></div></div><p id=status>'+(tuner?'Toque uma corda por vez.':'Escolha uma corda para ouvir o som de referência.')+'</p><button style="margin:20px auto" class=primary onclick="mic()">'+icon(3)+(tuner?'Desligar microfone':'Ativar microfone')+'</button><small>O áudio é analisado no seu dispositivo.</small></section>'}
+function tune(){return '<p>Afinação padrão · Lá = 440 Hz</p><section class="box meter"><div class=group><button class="'+(aim<0?'dark':'')+'" onclick="aim=-1;render()">Auto</button>'+strings.map((m,i)=>'<button class="'+(aim==i?'dark':'')+'" onclick="aim='+i+';if(!tuner)tone('+m+');render()">'+(6-i)+'ª '+names[m%12]+'</button>').join('')+'</div><strong id=pitch>—</strong><div id=hz>— Hz</div><div class=track><div class=needle></div></div><p id=status>'+(tuner?'Toque uma corda por vez.':'Escolha uma corda. Para ouvi-la, ative Som na barra superior.')+'</p><button style="margin:20px auto" class=primary onclick="mic()">'+icon(3)+(tuner?'Desligar microfone':'Ativar microfone')+'</button><small>O áudio é analisado no seu dispositivo.</small></section>'}
 function detect(a,sr){
 let power=0;for(let v of a)power+=v*v
 if(power/a.length<.00002)return 0
@@ -114,7 +202,7 @@ let r=2*x/y
 if(prev>.89&&r<prev&&prev>=best)return sr/(k-1+0.5*(older-r)/(older-2*prev+r||1))
 if(r>best){best=r;lag=k}older=prev;prev=r}
 return best>.72?sr/lag:0}
-function stop(){tuner=false;seq++;stream?.getTracks().forEach(t=>t.stop())}
+function stop(){silence();tuner=false;seq++;stream?.getTracks().forEach(t=>t.stop())}
 async function mic(){
 if(tuner){stop();render();return}
 let token=++seq

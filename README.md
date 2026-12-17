@@ -1,6 +1,6 @@
 # Traste | Violão e guitarra
 
-App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.1.0
+App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.9.1
 
 Dicionário de acordes, escalas, lições guiadas no braço, treino progressivo e afinador em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
 
@@ -10,7 +10,7 @@ Abra esta pasta no VS Code. Para uma prévia simples, abra docs/index.html no na
 
     py -m http.server 8080 --bind 127.0.0.1 --directory docs
 
-Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz node test.cjs, node test-audio.cjs, node test-quiet.cjs e node test-lesson.cjs. Não é necessário npm install.
+Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz todos os arquivos test*.cjs (14 suítes), por exemplo no PowerShell: Get-ChildItem -Filter test*.cjs | ForEach-Object { node $_.FullName }. Não é necessário npm install.
 
 ## Publicar pelo GitHub Desktop
 
@@ -33,3 +33,12 @@ O projeto usa versionamento semântico (MAJOR.MINOR.PATCH) e registra as mudanç
 ## Licença
 
 MIT. Consulte LICENSE antes de publicar. Não inclua credenciais nem informações pessoais no repositório.
+
+## Áudio do violão
+Amostras da University of Iowa, disponibilizadas por nbrosowsky em [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments/tree/master/samples/guitar-acoustic) sob [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). O Traste recortou, filtrou, ajustou o volume, mediu a afinação e comprimiu 20 amostras em 24 kHz. A licença MIT do código não substitui a licença dessas gravações. Preserve os créditos em qualquer redistribuição.
+
+Em Treino → Improviso → Sequência, toque em cada acorde para editar a nota, o tipo e a escala. A sequência fica salva neste navegador. Teste com `node test-sequence.cjs`.
+
+### Atualizações do aplicativo instalado
+
+Abra o Traste conectado à internet. Se estiver em uma versão antiga, aguarde o download, feche e abra o app novamente. Confira a versão em **?**. A partir de 1.9.1, use **Verificar atualizações** e escolha **Atualizar agora** quando terminar o treino. Não é necessário apagar dados nem reinstalar. Mantenha o mesmo aparelho, navegador e endereço para conservar o progresso.

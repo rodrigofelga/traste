@@ -17,7 +17,7 @@ for(key=0;key<12;key++){
  }
  }
  c=0;tab=1
- for(s=0;s<scales.length;s++){render();assert.equal((main.innerHTML.match(/class="cell /g)||[]).length,78)}
+ for(s=0;s<scales.length;s++){pathMode=0;render();assert.equal((main.innerHTML.match(/class="cell /g)||[]).length,78)}
  s=0
 }
 key=0

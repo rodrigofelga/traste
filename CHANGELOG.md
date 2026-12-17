@@ -6,6 +6,69 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.9.1] — 2026-12-17
+
+- Atualizações do app instalado com verificação ao abrir, ao voltar ao app e ao recuperar a conexão. Confira a versão na ajuda. O treino em andamento continua até você recarregar.
+- Aviso de novidades no app instalado e proteção contra a troca por uma página de outra versão.
+
+## [1.9.0] — 2026-12-17
+
+- Em Treino → Improviso → Sequência, as notas de todas as escalas aparecem em verde. Toque nos botões verdes ou no braço. Exemplo temporário em ?view=comuns.
+
+## [1.8.2] — 2026-12-17
+
+- Blues com shuffle em tercinas, baixos abafados e acentos no segundo e quarto tempos. Guia de palhetadas e exemplo em Lá7 a 80 bpm em ?view=blues.
+
+## [1.8.1] — 2026-12-17
+
+- Adicione acordes durante a batida. Em um acorde, a sequência entra no próximo compasso. Em uma sequência, as alterações entram na próxima volta.
+
+## [1.8.0] — 2026-12-17
+
+- Treino → Improviso → Sequência permite salvar de dois a oito acordes com escalas individuais. O braço acompanha cada troca a cada um ou dois compassos em 4/4.
+
+## [1.7.1] - 2026-12-17
+- Loop contínuo com Web Audio, contador independente e transição gradual ao trocar o andamento.
+
+## [1.7.0] - 2026-12-17
+- Violão com 20 notas gravadas, variações de palhetada e três estilos de acompanhamento em quatro compassos. Créditos no README e na ajuda.
+
+## [1.6.0] - 2026-12-17
+- Velocidade da batida ajustável de 40 a 160 bpm em passos de 5, com preferência salva no dispositivo e contador independente.
+
+## [1.5.1] - 2026-12-17
+- Batida pop em 4/4 com seis ataques, acentos e setas sincronizadas em colcheias.
+
+## [1.5.0] - 2026-12-17
+- Batida do acorde em ciclos de 60 segundos a 60 bpm e primeiro solo guiado com três notas e uma pausa.
+
+## [1.4.0] - 2026-12-17
+- Treino de improviso e escalas sobrepostas aos acordes com transparência ajustável. Atalho a partir de Escalas.
+
+## [1.3.2] - 2026-12-17
+- Dica de improvisação em cada escala, com acordes, frase para ouvir e orientação para identificar o tom.
+
+## [1.3.1] - 2026-12-17
+- Linhas curvas pretas com 55% de transparência em todos os caminhos.
+
+## [1.3.0] - 2026-12-17
+- Em Escalas, Por casa transpõe o desenho a partir da 6ª corda. Posição no tom mantém a tonalidade.
+- Caminhos curvos com prática e áudio adaptados às seis cordas.
+
+## [1.2.9] - 2026-12-17
+- Números das casas em uma linha com distância fixa de 8 px do braço.
+- Link direto para a escala de Dó maior nas casas 7 a 18 com ?view=scale-7-18.
+- A coluna Solta aparece apenas no início do braço.
+- A faixa das cordas soltas mede 42 px e o caminho acompanha a largura da tela.
+- Inverter braço alterna a orientação e salva a escolha neste navegador.
+- As cordas soltas usam tons de nogueira. As letras aparecem sem círculos.
+- Pestana destacada e largura proporcional das casas, com notas, números e caminhos alinhados.
+- A coluna de cordas soltas usa nogueira escura para contrastar com as casas claras. A coluna 0 indica “Solta”.
+
+- Siga a linha numerada no braço ou alterne entre dois caminhos para a mesma oitava.
+- Compare notas de mesma altura, semitons, tons e oitavas em quatro desafios por escala.
+- Pratique tocando na tela ou acompanhe o guia automático de 40 a 120 batidas por minuto. O som continua opcional.
+
 ## [1.1.0] - 2026-12-16
 
 ### Adicionado
@@ -49,7 +112,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.1.0...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.9.1...HEAD
+[1.9.1]: https://github.com/rodrigofelga/traste/compare/v1.1.0...v1.9.1
 [1.1.0]: https://github.com/rodrigofelga/traste/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/rodrigofelga/traste/compare/v1.0.0...v1.0.2
 [1.0.0]: https://github.com/rodrigofelga/traste/releases/tag/v1.0.0

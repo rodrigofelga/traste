@@ -17,9 +17,24 @@
 body:not(.audible) .requiresSound{display:none}
 @media(max-width:960px){nav{gap:0}nav button{padding:8px}.bar{gap:8px}}
 @media(min-width:681px) and (max-width:815px){nav button{flex-direction:column;gap:4px}}
+.lesson{padding:clamp(15px,3vw,24px)}
+.lesson p{max-width:76ch}
+.lesson details{border-top:1px solid #dfdfd9;margin-top:16px}
+.lesson summary{cursor:pointer;font-weight:bold;padding:16px 0 2px}
+.lesson .step{padding:9px 0;border-bottom:1px solid #eee}
+.tiles{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.tiles span{flex:1;display:grid;gap:4px;place-items:center;padding:9px 4px;border-radius:9px;background:#edf4fa;color:#164f76;font-size:13px}
+.tiles b{font-size:18px}
+.tiles.path span:first-child,.tiles.path span:last-child{background:#fbeae6;color:#aa1713}
+#guided{display:grid;gap:6px;flex:1;min-width:200px}
+#guided progress{width:100%;accent-color:#126b51;height:9px}
+.targetNote .dot{outline:3px solid #192637;outline-offset:1px;box-shadow:0 0 0 5px white}
+.panel{scroll-margin-top:10px}
+@media(max-width:520px){.tiles.path{display:grid;grid-template-columns:repeat(4,1fr)}.lesson .primary{width:100%}.tiles span{font-size:12px}.guideBar{align-items:flex-start}}
+.tiles .noteKey{display:grid;gap:4px;color:inherit;border:0;background:none;font-size:inherit;font-weight:400;width:100%;padding:0}.tiles .noteKey:hover{text-decoration:underline}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button id="soundToggle" class="right" role="switch" aria-checked="false" onclick="toggleSound(this)">Som<i aria-hidden="true"></i></button><button class="round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
-<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="tone(69);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda (Mi agudo) fica em cima. A casa 0 indica corda solta. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.0.2 · código aberto (MIT)</small></p><button class=primary onclick="help.close()">Entendi</button></dialog>
+<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="tone(69);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda (Mi agudo) fica em cima. A casa 0 indica corda solta. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.1.0 · código aberto (MIT)</small></p><button class=primary onclick="help.close()">Entendi</button></dialog>
 <script>
 const $=s=>document.querySelector(s), arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),join=(n,f)=>arr(n,f).join('')
 const paths=['M4 4h16v16H4zM9 4v16m6-16v16M4 10h16M4 15h16','M3 19h5v-5h5V9h5V4h3','M9 4a4 4 0 0 0-5 5q-5 4 0 8a4 4 0 0 0 8 1V6a3 3 0 0 0-3-2m6 0a4 4 0 0 1 5 5q5 4 0 8a4 4 0 0 1-8 1M4 9q4 0 4 4m12-4q-4 0-4 4','M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4','M6 4v16l13-8z','M15 5l-7 7 7 7','M9 5l7 7-7 7','M4 12h16m-6-6 6 6-6 6']
@@ -59,7 +74,7 @@ function diagram({a,lo,hi}){
 let base=hi<=4?1:lo
 return '<svg viewBox="0 0 158 160" stroke="#81909c" fill="none">'+join(5,i=>'<path stroke-width="'+(!i&&base==1?4:1)+'" d="M24 '+(24+i*29)+'h115"/>')+join(6,i=>'<path d="M'+(24+23*i)+' 24v116"/>')+'<g fill="#253346" stroke="none" font-size="12" text-anchor="middle">'+(base>1?'<text x="10" y="42">'+base+'ª</text>':'')+a.map((f,i)=>{
 let x=24+i*23,y=39+(f-base)*29,n=(strings[i]+f)%12
-return f<1?'<text x="'+x+'" y="15">'+(f?'×':'○')+'</text>':'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(n==key?'#b61914':'#105685')+'"/><text x="'+x+'" y="'+(y+4)+'" fill="white" font-size="10">'+names[n]+'</text>'}).join('')+'</g></svg>'}
+return f<1?'<text x="'+x+'" y="15">'+(f?'×':'○')+'</text>':'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(n==key?'#b61914':'#105685')+'"/><text x="'+x+'" y="'+(y+4)+'" fill="white" font-size="10">'+spell(n)+'</text>'}).join('')+'</g></svg>'}
 let soundEnabled=false
 const waves=new Map()
 function toggleSound(button){
@@ -135,18 +150,107 @@ function listen(){
  if(!soundEnabled)return
  if(tab==1){
   const a=type().slice(2)
-  return playNotes([...a,12,...a.reverse()].map((v,i)=>[48+key+v,i*.32]))
+  return playNotes([...a,12,...a.reverse()].map((v,i)=>[(key<9?48+key:36+key)+v,i*.32]))
  }
  return playNotes(shapes[Math.max(pos,0)].a.flatMap((f,i)=>f<0?[]:[[strings[i]+f,i*.055]]))
 }
-function change(){pos=-1;start=0;task=null;last='';render()}
+let guide=null
+const scaleIdeas=[
+ 'Na escala maior, os únicos passos de uma casa ficam entre o 3º e o 4º graus e entre o 7º e a oitava.',
+ 'Compare com a maior da mesma tônica. A terça, a sexta e a sétima ficam um semitom abaixo.',
+ 'A sétima sobe um semitom em relação à menor natural. Repare no salto de três casas entre o 6º e o 7º graus.',
+ 'Na subida, a sexta e a sétima da menor natural sobem um semitom. Aqui praticamos essa mesma forma nos dois sentidos.',
+ 'São cinco notas. Parta da escala maior e retire o 4º e o 7º graus. Repare nos dois saltos de três semitons.',
+ 'São cinco notas. Retire o 2º e o 6º graus da menor natural. Experimente criar uma frase curta que termine na tônica.',
+ 'A pentatônica menor ganha uma nota de passagem entre a quarta e a quinta. Toque essas três notas em sequência para ouvir a tensão.',
+ 'A pentatônica maior ganha uma terça menor entre a segunda e a terça maior. Passe por essas três notas antes de voltar à tônica.'
+]
+const chordIdeas=[
+ 'A terça maior fica quatro semitons acima da tônica e dá ao acorde seu caráter maior.',
+ 'A terça menor fica três semitons acima da tônica. Compare com a terça do acorde maior, uma casa acima.',
+ 'A tríade maior ganha uma sétima menor, dois semitons abaixo da oitava.',
+ 'A tríade maior ganha uma sétima maior, um semitom abaixo da oitava.',
+ 'A tríade menor ganha uma sétima menor, dois semitons abaixo da oitava.',
+ 'A terça e a quinta ficam um semitom abaixo das mesmas notas do acorde maior.',
+ 'A quinta sobe um semitom em relação à tríade maior.',
+ 'A segunda substitui a terça. Sem a terça, o acorde perde a distinção entre maior e menor.',
+ 'A quarta substitui a terça. Experimente voltar ao acorde maior e ouvir a resolução.',
+ 'A tríade maior ganha uma sexta maior, nove semitons acima da tônica.',
+ 'A tríade menor ganha uma sexta maior, nove semitons acima da tônica.',
+ 'A tríade diminuta ganha uma sétima menor. Compare a quinta com a do acorde menor com sétima.'
+]
+function degrees(){
+ return tab===1?['1234567','1234567','1234567','1234567','12356','13457','134557','123356'][s]:
+ ['135','135','1357','1357','1357','135','135','125','145','1356','1356','1357'][c]
+}
+function spell(n,local=false){
+ const j=notes().indexOf(n),letters='CDEFGAB',natural=[0,2,4,5,7,9,11]
+ if(j<0)return (local?pt:names)[n]
+ const i=(letters.indexOf(names[key][0])+Number(degrees()[j])-1)%7
+ const diff=(n-natural[i]+18)%12-6
+ return (local?pt[natural[i]]:letters[i])+(diff<0?'♭':'♯').repeat(Math.abs(diff))
+}
+function route(){
+ const base=key<9?48+key:36+key
+ return [...type().slice(2),12].map(offset=>{
+  const m=base+offset
+  let i=5
+  while(strings[i]>m)i--
+  return {i,f:m-strings[i],m,n:spell(m%12)}
+ })
+}
+function where(p){return (6-p.i)+'ª corda '+(p.f?'· casa '+p.f:'solta (0)')}
+function lesson(){
+ const root=spell(key,true),ns=notes().map(n=>spell(n))
+ let heading='<section class="box lesson"><div class="row"><h2>Entenda na prática</h2><small>'+root+' '+type()[0].toLowerCase()+'</small></div>'
+ if(!tab){
+ const shape=shapes[Math.max(pos,0)].a
+ const roles={0:'Tônica',2:'2ª maior',3:'3ª menor',4:'3ª maior',5:'4ª justa',6:'5ª diminuta',7:'5ª justa',8:'5ª aumentada',9:'6ª maior',10:'7ª menor',11:'7ª maior'}
+ return heading+'<p>Um acorde reúne notas que soam juntas. Em '+symbol()+', a tônica é <b>'+root+' ('+ns[0]+')</b>. '+chordIdeas[c]+'</p><div class="tiles">'+ns.map((n,j)=>'<span><b>'+n+'</b>'+roles[type()[j+2]]+'</span>').join('')+'</div><p><b>Posição '+(Math.max(pos,0)+1)+'</b> · Da 6ª corda (grossa) à 1ª (fina), toque uma por vez e depois todas as indicadas juntas.</p><div class="tiles">'+shape.map((f,i)=>'<span><b>'+(f<0?'×':f)+'</b>'+(6-i)+'ª</span>').join('')+'</div><p class=sub>× = pule a corda · 0 = solta · número = casa. A mesma nota pode aparecer em várias cordas.</p><button onclick="choose(Math.max(0,pos))">Ver no braço</button></section>'
+ }
+ const path=route(),steps=path.slice(1).map((p,i)=>p.m-path[i].m)
+ const altered=ns.filter(n=>n.length>1)
+ const why=altered.length?' Para manter essas distâncias em '+root+', usamos <b>'+altered.join(', ')+'</b>.':' Aqui usamos apenas notas naturais.'
+ return heading+'<p>Uma escala é uma sequência de notas. Comece em <b>'+root+' ('+ns[0]+')</b>, a tônica vermelha. Toque uma nota de cada vez até chegar a outro '+root+' mais agudo, uma oitava acima.</p><div class="tiles path">'+path.map((p,i)=>'<span><button class="noteKey" onclick="tone('+p.m+')"><b>'+p.n+'</b>'+spell(p.m%12,true)+'</button></span>').join('')+'</div><p><b>Primeiro passo</b> · '+where(path[0])+'. Toque '+path[0].n+' e depois '+path[1].n+' na '+where(path[1])+'.</p><button class=primary onclick="beginGuide()">Praticar no braço '+icon(7)+'</button><details><summary>Como se forma essa escala?</summary><p>'+scaleIdeas[s]+'</p><b>'+steps.map(x=>['','S','T','T + S'][x]).join(' · ')+'</b><p>Na mesma corda, um semitom (S) vale uma casa e um tom (T) vale duas. Cada passo acima liga duas notas consecutivas.'+why+'</p><p>O sustenido (♯) sobe um semitom. O bemol (♭) desce um. Cada grau indica a posição da nota na escala.</p></details><details><summary>Onde tocar cada nota?</summary><p>A primeira linha do braço é a corda mais fina. A casa 0 é a corda solta. Este é um dos caminhos possíveis.</p>'+path.map((p,i)=>'<div class="row step"><b>'+(i+1)+' · '+p.n+'</b><span>'+where(p)+'</span></div>').join('')+'<p>Volte pelo mesmo caminho e tente repetir sem consultar a lista.</p></details></section>'
+}
+function beginGuide(){
+ const up=route()
+ guide={steps:up.concat(up.slice(0,-1).reverse()),index:0,top:up.length}
+ start=0;render()
+ $('.panel').scrollIntoView({block:'start'})
+}
+function finishGuide(){guide=null;render()}
+function showStep(wrong=false){
+ const box=$('#guided')
+ const {steps,index,top}=guide,p=steps[index]
+ const prev=$('.targetNote')
+ if(prev)prev.classList.remove('targetNote')
+ if(!p){
+ box.innerHTML='<b>Você completou a ida e a volta!</b><p>Tente repetir no instrumento sem olhar.</p><button onclick="beginGuide()">Repetir</button>'
+ return
+ }
+ const cell=$('.board').querySelectorAll('button')[(5-p.i)*13+p.f]
+ cell.classList.add('targetNote')
+ const scroll=$('.scroll')
+ scroll.scrollLeft=Math.max(0,cell.offsetLeft-(scroll.clientWidth-cell.offsetWidth)/2)
+ box.innerHTML='<small>'+(index<top?'Subida':'Volta')+' · '+(index+1)+' de '+steps.length+'</small><b>'+(wrong?'Tente de novo · ':'Toque ')+p.n+' · '+where(p)+'</b><progress max="'+steps.length+'" value="'+index+'"></progress>'
+}
+function checkStep(i,f){
+ const p=guide.steps[guide.index]
+ if(!p)return
+ const correct=p.i===i&&p.f===f
+ if(correct)guide.index++
+ showStep(!correct)
+}
+
+function change(){guide=null;pos=-1;start=0;task=null;last='';render()}
 function go(i){stop();tab=i;change()}
 function choose(i){pos=i;start=i<0?0:shapes[i].hi<=12?0:Math.min(12,shapes[i].lo-1);render();let e=$('.scroll');if(e)e.scrollLeft=i<0?0:Math.max(0,(shapes[i].lo-start-3)*50)}
 function map(){
 let a=shapes[pos]?.a
 return '<div class=scroll><div class=board>'+[3,5,7,9,12,15,17,19,21,24].filter(f=>f>start&&f<=start+12).map(f=>(f%12?[50]:[33.33,66.67]).map(t=>'<i class=pin style="top:'+t+'%;left:calc(46px + (100% - 46px) * '+((f-start-.5)/12)+')"></i>').join('')).join('')+join(6,r=>join(13,j=>{
 let i=5-r,f=j?start+j:0,n=(strings[i]+f)%12,show=tab==2?task.found.includes(i+','+f):a?a[i]==f:notes().includes(n)
-return '<button aria-label="'+(r+1)+'ª corda, casa '+f+'" class="cell '+(j?'':'open')+'" style="--h:'+(1.5+r*.8)+'px" onclick="hit('+i+','+f+',this)">'+(show?'<span class="dot '+(n==key?'root':'')+'">'+names[n]+'</span>':j?'':a&&a[i]<0?'×':names[n])+'</button>'}))+ '</div><div class=nums><span>0</span>'+join(12,j=>'<span>'+(start+j+1)+'</span>')+'</div></div>'}
+return '<button aria-label="'+(r+1)+'ª corda, casa '+f+'" class="cell '+(j?'':'open')+'" style="--h:'+(1.5+r*.8)+'px" onclick="hit('+i+','+f+',this)">'+(show?'<span class="dot '+(n==key?'root':'')+'">'+spell(n)+'</span>':j?'':a&&a[i]<0?'×':names[n])+'</button>'}))+ '</div><div class=nums><span>0</span>'+join(12,j=>'<span>'+(start+j+1)+'</span>')+'</div></div>'}
 function pager(){return '<div class=group><button class=arrow aria-label="Voltar casas" onclick="start=Math.max(0,start-6);render()" '+(!start?'disabled':'')+'>'+icon(5)+'</button><small>Casas '+(start+1)+' – '+(start+12)+'</small><button class=arrow aria-label="Avançar casas" onclick="start=Math.min(12,start+6);render()" '+(start==12?'disabled':'')+'>'+icon(6)+'</button></div>'}
 function render(){
 $('nav').innerHTML=['Acordes','Escalas','Treino','Afinador'].map((x,i)=>'<button class="'+(tab==i?'on':'')+'" onclick="go('+i+')">'+icon(i)+x+'</button>').join('')
@@ -156,9 +260,11 @@ if(tab==3){$('main').innerHTML=h+tune();return}
 if(tab!=1)shapes=positions()
 h+='<div class="row filters"><div class=keys>'+names.map((x,i)=>'<button onclick="key='+i+';change()" class="'+(key==i?'on':'')+'">'+x+'</button>').join('')+'</div><select aria-label="Tipo" onchange="'+(tab==1?'s':'c')+'=+this.value;change()">'+(tab==1?scales:chords).map((x,i)=>'<option value="'+i+'" '+(x==type()?'selected':'')+'>'+x[0]+'</option>').join('')+'</select></div>'
 if(tab==2){$('main').innerHTML=h+training();return}
-h+='<section class=panel><div class=row><div class=identity><div class=big>'+symbol()+'</div><div><h2>'+pt[key]+' '+type()[0].toLowerCase()+'</h2><small>'+notes().map(n=>names[n]).join('  ·  ')+'</small></div></div>'+(tab?'':'<div class=switch><button class="'+(pos<0?'on':'')+'" onclick="choose(-1)">Braço inteiro</button><button class="'+(pos>=0?'on':'')+'" onclick="choose(Math.max(0,pos))">Posição '+(Math.max(0,pos)+1)+'</button></div>')+'</div>'+map()+'<div class="row foot"><div class=legend><span><i></i>Tônica</span><span><i></i>Outras notas</span><span id=heard></span></div>'+pager()+'</div></section>'
+h+='<section class=panel><div class=row><div class=identity><div class=big>'+symbol()+'</div><div><h2>'+pt[key]+' '+type()[0].toLowerCase()+'</h2><small>'+notes().map(n=>spell(n)).join('  ·  ')+'</small></div></div>'+(tab?'':'<div class=switch><button class="'+(pos<0?'on':'')+'" onclick="choose(-1)">Braço inteiro</button><button class="'+(pos>=0?'on':'')+'" onclick="choose(Math.max(0,pos))">Posição '+(Math.max(0,pos)+1)+'</button></div>')+'</div>'+(guide?'<div class="row guideBar"><div id=guided aria-live=polite></div></div>':'')+map()+'<div class="row foot"><div class=legend><span><i></i>Tônica</span><span><i></i>Outras notas</span><span id=heard></span></div>'+(guide?'<button onclick="finishGuide()">Sair do guia</button>':pager())+'</div></section>'
+if(guide){$('main').innerHTML=h;showStep();return}
+h+=lesson()
 if(!tab)h+='<div class="row section"><h2>Posições de '+symbol()+'</h2><button class=link onclick="go(2)">Treinar acorde '+icon(7)+'</button></div><div class=cards>'+shapes.map((x,i)=>'<button class="card '+(pos==i?'selected':'')+'" onclick="choose('+i+');listen();$(\'.panel\').scrollIntoView({block:\'nearest\'})"><div class=row>Posição '+(i+1)+'<small>'+x.lo+'ª casa</small></div>'+diagram(x)+'</button>').join('')+'</div>'
-else h+='<h2 class=section>Notas da escala</h2><div class="row keys" style="display:flex;flex-wrap:wrap">'+notes().map((n,i)=>'<button onclick="tone('+(48+key+type()[i+2])+')">'+names[n]+' <small>'+pt[n]+'</small></button>').join('')+'</div><p>Comece na tônica vermelha. Toque as notas na ordem acima e volte pelo caminho inverso.</p>'
+else h+=''
 $('main').innerHTML=h}
 let points={}
 try{points=JSON.parse(localStorage.traste||'{}')}catch{}
@@ -173,7 +279,7 @@ let [i,f]=pick(pool),n=(strings[i]+f)%12
 let opts=shapes.filter(x=>x.hi<=max),shape=pick(opts.length?opts:[shapes[0]])
 start=mode==2?Math.max(0,shape.hi-12):f>12?12:0
 let targets=mode==2?shape.a.flatMap((v,k)=>v<0?[]:[k+','+v]):[i+','+f]
-task={targets,found:[],shape,q:mode==2?'Monte '+symbol()+' de memória': 'Encontre '+names[n]+' na '+(6-i)+'ª corda'+(f==0?' (solta)':f==12?' (pressionada)':''),peek:mode==2,done:false}
+task={targets,found:[],shape,q:mode==2?'Monte '+symbol()+' de memória': 'Encontre '+spell(n)+' na '+(6-i)+'ª corda'+(f==0?' (solta)':f==12?' (pressionada)':''),peek:mode==2,done:false}
 }
 return '<div class=row><select aria-label="Exercício" onchange="mode=+this.value;change()">'+['1 · Localize a tônica','2 · Notas do acorde','3 · Monte o acorde'].map((v,i)=>'<option value="'+i+'" '+(mode==i?'selected':'')+'>'+v+'</option>').join('')+'</select><b>Nível '+level+' de 3 · '+score()+' acertos</b></div><div class=progress><div style="width:'+Math.min(100,score()*10)+'%"></div></div><section class=panel><div class=row><h2>'+task.q+'</h2><small>Casas '+(start?start+1:0)+' a '+(mode==2?Math.max(task.shape.hi,Math.min(max,start+12)):Math.min(max,start+12))+'</small></div>'+(task.peek?'<p>Memorize as cordas e as casas. Depois, marque cada nota no braço, inclusive as cordas soltas.</p><div class=card style="width:190px;background:white;margin:14px auto;border-radius:14px">'+diagram(task.shape)+'</div><button class=primary onclick="task.peek=false;render()">Esconder e praticar</button>':map()+'<div class=row><span id=msg aria-live=polite>'+(last||'Toque na casa correta.')+'</span><button id=next onclick="advance()">'+(task.done?'Próximo':'Mostrar resposta')+'</button></div>')+'</section><p class=sub>Conte as cordas de cima para baixo. Cada 5 acertos sem ajuda ampliam a região de estudo, até a 24ª casa.</p>'}
 function advance(){
@@ -181,7 +287,8 @@ if(task.done){task=null;last='';render();return}
 miss=true;task.found=task.targets.slice();task.done=true;last='Observe as notas marcadas e tente outra vez.';render()}
 function hit(i,f,el){
 tone(strings[i]+f)
-if(tab!=2){$('#heard').textContent=names[(strings[i]+f)%12]+' · '+(6-i)+'ª corda';return}
+if(guide){checkStep(i,f);return}
+if(tab!=2){$('#heard').textContent=spell((strings[i]+f)%12)+' · '+(6-i)+'ª corda';return}
 if(task.done)return
 let k=i+','+f
 if(task.found.includes(k))return

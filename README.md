@@ -1,8 +1,8 @@
 # Traste | Violão e guitarra
 
-App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.0.2
+App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.1.0
 
-Dicionário de acordes, escalas, treino progressivo e afinador em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
+Dicionário de acordes, escalas, lições guiadas no braço, treino progressivo e afinador em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
 
 ## Testar no Windows
 
@@ -10,7 +10,7 @@ Abra esta pasta no VS Code. Para uma prévia simples, abra docs/index.html no na
 
     py -m http.server 8080 --bind 127.0.0.1 --directory docs
 
-Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz node test.cjs, node test-audio.cjs e node test-quiet.cjs. Não é necessário npm install.
+Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz node test.cjs, node test-audio.cjs, node test-quiet.cjs e node test-lesson.cjs. Não é necessário npm install.
 
 ## Publicar pelo GitHub Desktop
 

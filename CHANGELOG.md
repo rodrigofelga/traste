@@ -6,6 +6,12 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.9.2] — 2026-12-17
+
+- No Treino de memória, Próximo leva sempre a um desafio diferente. Todas as posições da região aparecem antes de repetir.
+- Regiões com menos de três posições ganham algumas casas, como em Mi♭ no nível 1. O intervalo de casas na tela acompanha a mudança.
+- Mensagens do treino ajustadas para indicar o próximo desafio.
+
 ## [1.9.1] — 2026-12-17
 
 - Atualizações do app instalado com verificação ao abrir, ao voltar ao app e ao recuperar a conexão. Confira a versão na ajuda. O treino em andamento continua até você recarregar.
@@ -112,7 +118,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.9.1...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.9.2...HEAD
+[1.9.2]: https://github.com/rodrigofelga/traste/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/rodrigofelga/traste/compare/v1.1.0...v1.9.1
 [1.1.0]: https://github.com/rodrigofelga/traste/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/rodrigofelga/traste/compare/v1.0.0...v1.0.2

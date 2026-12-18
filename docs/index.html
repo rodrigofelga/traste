@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">
-<meta name="traste-version" content="1.9.1">
+<meta name="traste-version" content="1.9.2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -174,8 +174,8 @@ body:not(.audible) .requiresSound{display:none}
 [hidden]{display:none!important}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button id="soundToggle" class="right" role="switch" aria-checked="false" onclick="toggleSound(this)">Som<i aria-hidden="true"></i></button><button class="round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
-<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.9.1 instalado</b><br>Em Treino → Improviso → Sequência, toque nas notas verdes. Elas aparecem em todas as escalas do seu loop.</span><button id="dismissNote">Entendi</button></aside>
-<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.9.1 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
+<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.9.2 instalado</b><br>No Treino de memória, Próximo agora leva sempre a um novo desafio.</span><button id="dismissNote">Entendi</button></aside>
+<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.9.2 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
 <script src="./acoustic.js"></script>
 <script>
 const $=s=>document.querySelector(s), arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),join=(n,f)=>arr(n,f).join('')
@@ -1266,22 +1266,36 @@ $('main').innerHTML=h}
 let points={}
 try{points=JSON.parse(localStorage.traste||'{}')}catch{}
 const id=()=>symbol()+'-'+mode,score=()=>points[id()]||0,pick=a=>a[Math.floor(Math.random()*a.length)]
+// Deal every spot once before repeating. Never repeat the previous one.
+let drill={id:'',seen:[]}
+function nextSpot(pool){
+ if(drill.id!==id())drill={id:id(),seen:[]}
+ let fresh=pool.filter(x=>!drill.seen.includes(x.targets+''))
+ if(!fresh.length){
+  drill.seen=drill.seen.slice(-1)
+  fresh=pool.filter(x=>!drill.seen.includes(x.targets+''))
+ }
+ const spot=pick(fresh)
+ drill.seen.push(spot.targets+'')
+ return spot
+}
 function training(){
 let level=Math.min(3,1+Math.floor(score()/5)),max=[0,5,12,24][level]
 if(!task){
 miss=false
-let pool=[]
-strings.forEach((m,i)=>{for(let f=0;f<=max;f++)if((mode?notes():[key]).includes((m+f)%12))pool.push([i,f])})
-let [i,f]=pick(pool),n=(strings[i]+f)%12
-let opts=shapes.filter(x=>x.hi<=max),shape=pick(opts.length?opts:[shapes[0]])
+const spots=()=>mode==2?shapes.filter(x=>x.hi<=max).map(shape=>({shape,targets:shape.a.flatMap((v,k)=>v<0?[]:[k+','+v])})):
+ strings.flatMap((m,i)=>arr(max+1,f=>f).filter(f=>(mode?notes():[key]).includes((m+f)%12)).map(f=>({i,f,targets:[i+','+f]})))
+let pool=spots()
+while(pool.length<3&&max<24){max++;pool=spots()}
+const {i,f,shape,targets}=nextSpot(pool),n=(strings[i]+f)%12
 start=mode==2?Math.max(0,shape.hi-12):f>12?12:0
-let targets=mode==2?shape.a.flatMap((v,k)=>v<0?[]:[k+','+v]):[i+','+f]
-task={targets,found:[],shape,q:mode==2?'Monte '+symbol()+' de memória': 'Encontre '+spell(n)+' na '+(6-i)+'ª corda'+(f==0?' (solta)':f==12?' (pressionada)':''),peek:mode==2,done:false}
+task={targets,found:[],shape,max,q:mode==2?'Monte '+symbol()+' de memória': 'Encontre '+spell(n)+' na '+(6-i)+'ª corda'+(f==0?' (solta)':f==12?' (pressionada)':''),peek:mode==2,done:false}
 }
+max=task.max
 return '<div class=row><select aria-label="Exercício" onchange="mode=+this.value;change()">'+['1 · Localize a tônica','2 · Notas do acorde','3 · Monte o acorde'].map((v,i)=>'<option value="'+i+'" '+(mode==i?'selected':'')+'>'+v+'</option>').join('')+'</select><b>Nível '+level+' de 3 · '+score()+' acertos</b></div><div class=progress><div style="width:'+Math.min(100,score()*10)+'%"></div></div><section class=panel><div class=row><h2>'+task.q+'</h2><small>Casas '+(start?start+1:0)+' a '+(mode==2?Math.max(task.shape.hi,Math.min(max,start+12)):Math.min(max,start+12))+'</small></div>'+(task.peek?'<p>Memorize as cordas e as casas. Depois, marque cada nota no braço, inclusive as cordas soltas.</p><div class=card style="width:190px;background:white;margin:14px auto;border-radius:14px">'+diagram(task.shape)+'</div><button class=primary onclick="task.peek=false;render()">Esconder e praticar</button>':map()+'<div class=row><span id=msg aria-live=polite>'+(last||'Toque na casa correta.')+'</span><button id=next onclick="advance()">'+(task.done?'Próximo':'Mostrar resposta')+'</button></div>')+'</section><p class=sub>Conte as cordas da mais fina para a mais grossa. Cada 5 acertos sem ajuda ampliam a região de estudo, até a 24ª casa.</p>'}
 function advance(){
 if(task.done){task=null;last='';render();return}
-miss=true;task.found=task.targets.slice();task.done=true;last='Observe as notas marcadas e tente outra vez.';render()}
+miss=true;task.found=task.targets.slice();task.done=true;last='Observe as notas marcadas e siga para o próximo desafio.';render()}
 function hit(i,f,el){
 tone(strings[i]+f)
 if(guide){checkStep(i,f);return}
@@ -1298,7 +1312,7 @@ if(!task.targets.includes(k)){miss=true;$('#msg').textContent='Você tocou '+nam
 task.found.push(k)
 task.done=task.found.length==task.targets.length
 if(task.done&&!miss){points[id()]=score()+1;try{localStorage.traste=JSON.stringify(points)}catch{}}
-last=task.done?miss?'Conseguiu! Agora tente sem ajuda.':'Acertou!':'Correto! Faltam '+(task.targets.length-task.found.length)+' notas.'
+last=task.done?miss?'Conseguiu! No próximo desafio, tente sem ajuda.':'Acertou!':'Correto! Faltam '+(task.targets.length-task.found.length)+' notas.'
 let x=$('.scroll').scrollLeft;render();$('.scroll').scrollLeft=x}
 function tune(){return '<p>Afinação padrão · Lá = 440 Hz</p><section class="box meter"><div class=group><button class="'+(aim<0?'dark':'')+'" onclick="aim=-1;render()">Auto</button>'+strings.map((m,i)=>'<button class="'+(aim==i?'dark':'')+'" onclick="aim='+i+';if(!tuner)tone('+m+');render()">'+(6-i)+'ª '+names[m%12]+'</button>').join('')+'</div><strong id=pitch>—</strong><div id=hz>— Hz</div><div class=track><div class=needle></div></div><p id=status>'+(tuner?'Toque uma corda por vez.':'Escolha uma corda. Para ouvi-la, ative Som na barra superior.')+'</p><button style="margin:20px auto" class=primary onclick="mic()">'+icon(3)+(tuner?'Desligar microfone':'Ativar microfone')+'</button><small>O áudio é analisado no seu dispositivo.</small></section>'}
 function detect(a,sr){

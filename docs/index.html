@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">
-<meta name="traste-version" content="1.9.3">
+<meta name="traste-version" content="1.10.0">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -176,10 +176,45 @@ body:not(.audible) .requiresSound{display:none}
 .compact .cell.tapGood .dot,.compact .cell.tapGood .openName{background:#087449;color:white;opacity:1}
 .compact .cell.tapTry{background-color:#ffe1a3}
 #tapScore{color:#096442;font-weight:700;margin-left:6px}
+/* Tela cheia: the practice panel fills the phone, sideways like a real neck. */
+.stageOnly,.stageOpen{display:none}
+@media(pointer:coarse){.stageOpen{display:flex;width:100%;max-width:540px;margin-top:10px;background:#e8f1f7;color:#12496f;border-color:#b9d1e1}}
+body.stage{overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.stage>*:not(main),body.stage main>*:not(.panel){visibility:hidden!important}
+body.stage .panel{position:fixed;z-index:90;top:0;left:0;width:100vw;height:100vh;height:100dvh;margin:0;padding:6px 10px;border:0;border-radius:0;display:grid;grid-template:auto minmax(0,1fr)/auto auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;touch-action:none}
+@media(orientation:portrait) and (max-width:600px){body.stage .panel{left:100%;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}}
+body.stage .panel>*{display:none}
+body.stage .panel>.stageOnly{display:flex;min-height:40px;padding:6px 10px;font-size:13px;gap:6px}
+body.stage #stageLeave{grid-area:1/1}
+body.stage .panel>.row:not(.foot){display:block;grid-area:1/2}
+body.stage .identity h2,body.stage .identity small{display:none}
+body.stage .identity .big{font-size:24px}
+body.stage .pathTools{display:flex;align-items:center;gap:8px;grid-area:1/3;max-width:none;min-width:0}
+body.stage .pathTools>*{display:none}
+body.stage .pathTools>.pathStart,body.stage .pathTools>#guided{display:block;order:1;flex:1;min-width:0;margin:0;font-size:13px;line-height:1.3}
+body.stage #guided>small,body.stage #guided>b,body.stage .pathStart{display:block;margin:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.stage #guided>small{font-size:11px}
+body.stage #guided>p,body.stage #guided>button{display:none}
+body.stage #guided progress{display:block;height:5px;margin-top:3px}
+body.stage .pathTools>.pathActions{display:flex;order:2;flex-wrap:nowrap}
+body.stage .pathActions>*{flex:none;font-size:12px;padding:6px 8px}
+body.stage #stageSound{grid-area:1/4}
+#stageSound i{width:28px;height:17px;border-radius:20px;background:#78828c;padding:3px}
+#stageSound i:after{content:'';display:block;width:11px;height:11px;background:white;border-radius:50%}
+#stageSound[aria-checked=true] i{background:#147151}
+#stageSound[aria-checked=true] i:after{transform:translateX(11px)}
+body.stage .panel>.compact{display:grid;grid-area:2/1/3/-1;grid-template:minmax(0,1fr) 18px/minmax(0,1fr);gap:4px;width:100%;height:100%;max-width:none;padding:0}
+body.stage .reversed .panel>.compact{grid-template-rows:18px minmax(0,1fr)}
+body.stage .compact .board{margin:0;height:100%;grid-template-rows:repeat(6,minmax(0,1fr))}
+body.stage .compact .nums{margin:0}
+body.stage .compact .cell{height:auto;min-height:0;touch-action:none}
+body.stage .compact .dot{width:clamp(26px,9vmin,40px);height:clamp(26px,9vmin,40px)}
+@media(orientation:landscape) and (max-width:760px),(orientation:portrait) and (max-height:760px){body.stage .panel{grid-template-rows:48px minmax(0,1fr)}body.stage .identity{display:none}body.stage #guided>small{font-size:0}body.stage #tapScore{font-size:11px;margin:0}body.stage #guided>b,body.stage .pathStart{white-space:normal;font-size:12px;line-height:1.15}}
+@media(orientation:landscape) and (max-width:660px),(orientation:portrait) and (max-height:660px){body.stage .pathActions{gap:4px}body.stage .pathActions>*{padding:6px 5px;font-size:11px}body.stage .pathActions select{max-width:76px}body.stage #guided>b{font-size:11px}}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button id="soundToggle" class="right" role="switch" aria-checked="false" onclick="toggleSound(this)">Som<i aria-hidden="true"></i></button><button class="round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
-<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.9.3 instalado</b><br>Em Escalas, toque nas notas marcadas sem interromper a batida. Verde indica acerto. Veja seu resultado no final.</span><button id="dismissNote">Entendi</button></aside>
-<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.9.3 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
+<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.10.0 instalado</b><br>Em Escalas, escolha um caminho, toque em Tela cheia e vire o celular para praticar como no violão.</span><button id="dismissNote">Entendi</button></aside>
+<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.10.0 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
 <script src="./acoustic.js"></script>
 <script>
 const $=s=>document.querySelector(s), arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),join=(n,f)=>arr(n,f).join('')
@@ -538,13 +573,47 @@ function inPath(){return tab===1&&pathMode!==0}
 function setPath(mode){
  pausePath();silence();guide=null;if(mode===3&&pathMode!==3)fitKey();pathMode=mode;start=0;render()
 }
+// Tela cheia. iPhone has no page fullscreen or orientation lock, so CSS turns the panel sideways. Android also gets the real ones.
+let staged=false
+function stageButton(){
+ return '<button class="stageOpen" id="stageOpen" onclick="enterStage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>Tela cheia · vire o celular</button>'
+}
+function stageBar(){
+ return '<button class="stageOnly" id="stageLeave" onclick="leaveStage()">✕ Sair</button><button class="stageOnly" id="stageSound" role="switch" aria-checked="'+soundEnabled+'" onclick="stageSound(this)">Som<i aria-hidden="true"></i></button>'
+}
+function stageSound(button){
+ toggleSound($('#soundToggle'))
+ button.setAttribute('aria-checked',String(soundEnabled))
+}
+async function enterStage(){
+ if(staged||!inPath())return
+ staged=true
+ document.body.classList.add('stage')
+ $('#stageSound').setAttribute('aria-checked',String(soundEnabled))
+ $('#stageLeave').focus?.({preventScroll:true})
+ try{
+  await document.documentElement?.requestFullscreen?.({navigationUI:'hide'})
+  if(!staged){if(document.fullscreenElement)await document.exitFullscreen();return}
+  if(document.fullscreenElement)await screen.orientation.lock('landscape')
+ }catch{}
+}
+function leaveStage(){
+ if(!staged)return
+ staged=false
+ document.body.classList.remove('stage')
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ $('.pathTools')?.scrollIntoView({block:'start'})
+ $('#stageOpen')?.focus?.({preventScroll:true})
+}
+document.addEventListener?.('fullscreenchange',()=>{if(!document.fullscreenElement)leaveStage()})
+document.addEventListener?.('keydown',event=>{if(event.key==='Escape')leaveStage()})
 function pathHeader(){
  return (guide?'':'<button class="secret" onclick="discover()"><span>★</span> Descubra o segredo · 4 desafios '+icon(7)+'</button>')+'<div class="switch pathSwitch">'+['Mapa completo','Caminho A','Caminho B','Por casa'].map((t,i)=>'<button aria-pressed="'+(pathMode===i)+'" class="'+(pathMode===i?'on':'')+'" onclick="setPath('+i+')">'+t+'</button>').join('')+'</div>'
 }
 function pathTools(){
  if(!inPath())return '<p class="pathHint">As notas se repetem pelo braço. Escolha A ou B para ver uma oitava em ordem.</p>'
  const steps=route()
- return '<div class="pathTools">'+(pathMode===3?fretPicker():'')+'<p class="pathHint">'+(pathMode===3?'Mude a casa para mudar o tom. Troque a posição para manter '+spell(key,true)+' e começar em outra nota. Siga os números da corda grossa até a fina.':pathMode===1?'Siga os números. As notas apagadas também pertencem à escala.':'Mesmas alturas, outra digitação. Toque sem usar cordas soltas.')+'</p><div class="row pathActions">'+(guide?'<button onclick="beginGuide()">Reiniciar</button>':'<button class="primary" onclick="beginGuide()">Praticar</button>')+'<button id="autoPath" onclick="autoPath()">'+(clock!==null?'Pausar':'Acompanhar')+'</button><select aria-label="Velocidade em batidas por minuto" onchange="setBeat(+this.value)">'+[40,60,80,100,120,140,160,180,200].map(b=>'<option '+(beat===60000/b?'selected':'')+' value="'+b+'">'+b+' bpm</option>').join('')+'</select></div>'+(guide?'<div id=guided aria-live="polite"></div>':'<div class="pathStart"><b>1 · '+steps[0].n+'</b> · '+where(steps[0])+' → '+steps.length+' · '+steps.at(-1).n+'</div>')+'</div>'
+ return '<div class="pathTools">'+(pathMode===3?fretPicker():'')+'<p class="pathHint">'+(pathMode===3?'Mude a casa para mudar o tom. Troque a posição para manter '+spell(key,true)+' e começar em outra nota. Siga os números da corda grossa até a fina.':pathMode===1?'Siga os números. As notas apagadas também pertencem à escala.':'Mesmas alturas, outra digitação. Toque sem usar cordas soltas.')+'</p><div class="row pathActions">'+(guide?'<button onclick="beginGuide()">Reiniciar</button>':'<button class="primary" onclick="beginGuide()">Praticar</button>')+'<button id="autoPath" onclick="autoPath()">'+(clock!==null?'Pausar':'Acompanhar')+'</button><select aria-label="Velocidade em batidas por minuto" onchange="setBeat(+this.value)">'+[40,60,80,100,120,140,160,180,200].map(b=>'<option '+(beat===60000/b?'selected':'')+' value="'+b+'">'+b+' bpm</option>').join('')+'</select></div>'+(guide?'<div id=guided aria-live="polite"></div>':'<div class="pathStart"><b>1 · '+steps[0].n+'</b> · '+where(steps[0])+' → '+steps.length+' · '+steps.at(-1).n+'</div>')+stageButton()+'</div>'
 }
 // Reuse one low-latency output and one buffer per recorded guitar sample.
 let pathAudio=null
@@ -1340,7 +1409,7 @@ if(tab===2){
  if(sampled())h+='<div class="switch seqSwitch">'+['Um acorde','Sequência'].map((v,i)=>'<button class="'+(sequenceMode===!!i?'on':'')+'" aria-pressed="'+(sequenceMode===!!i)+'" onclick="useSequence('+!!i+')">'+v+'</button>').join('')+'</div>'
  if(seqOn()){$('main').innerHTML=h+sequenceView();return}
 }
-h+='<section class=panel style="--ghost:'+(1-transparency/100)+'"><div class=row><div class=identity><div class=big>'+symbol()+'</div><div><h2>'+pt[key]+' '+type()[0].toLowerCase()+'</h2><small>'+notes().map(n=>spell(n)).join('  ·  ')+'</small></div></div>'+(tab===1?'':'<div class=switch><button class="'+(pos<0?'on':'')+'" onclick="choose(-1)">Braço inteiro</button><button class="'+(pos>=0?'on':'')+'" onclick="choose(Math.max(0,pos))">Posição '+(Math.max(0,pos)+1)+'</button></div>')+'</div>'+(tab===1?pathHeader()+pathTools():layerControls()+(jamActive()?practiceBar():''))+map()+'<div class="row foot"><div class=legend><span><i></i>Tônica</span><span><i></i>'+(layerOn()?'Acorde':'Outras notas')+'</span>'+(layerOn()?'<span><i class="ghost"></i>Escala ao fundo</span>':'')+'<span id=heard></span></div>'+(guide?'<button onclick="finishGuide()">Sair do guia</button>':inPath()?'':pager())+'</div>'+'</section>'
+h+='<section class=panel style="--ghost:'+(1-transparency/100)+'"><div class=row><div class=identity><div class=big>'+symbol()+'</div><div><h2>'+pt[key]+' '+type()[0].toLowerCase()+'</h2><small>'+notes().map(n=>spell(n)).join('  ·  ')+'</small></div></div>'+(tab===1?'':'<div class=switch><button class="'+(pos<0?'on':'')+'" onclick="choose(-1)">Braço inteiro</button><button class="'+(pos>=0?'on':'')+'" onclick="choose(Math.max(0,pos))">Posição '+(Math.max(0,pos)+1)+'</button></div>')+'</div>'+(tab===1?(inPath()?stageBar():'')+pathHeader()+pathTools():layerControls()+(jamActive()?practiceBar():''))+map()+'<div class="row foot"><div class=legend><span><i></i>Tônica</span><span><i></i>'+(layerOn()?'Acorde':'Outras notas')+'</span>'+(layerOn()?'<span><i class="ghost"></i>Escala ao fundo</span>':'')+'<span id=heard></span></div>'+(guide?'<button onclick="finishGuide()">Sair do guia</button>':inPath()?'':pager())+'</div>'+'</section>'
 if(jamActive()){
  h+='<p class="pathHint">As escalas são sugestões para este acorde. Confira se combinam com os outros acordes da música.</p>'
  $('main').innerHTML=h;return

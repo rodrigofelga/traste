@@ -6,6 +6,11 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.10.0] — 2026-12-17
+
+- Tela cheia no celular em Escalas → Caminho A, Caminho B e Por casa. Vire o aparelho e pratique com o braço na horizontal, como no violão.
+- Praticar, Acompanhar, velocidade e Som continuam disponíveis na tela cheia. Funciona também com a rotação do celular bloqueada.
+
 ## [1.9.3] — 2026-12-17
 
 - Em Escalas, Acompanhar mantém a batida enquanto você toca na tela. Verde indica acerto e o resultado aparece no final, inclusive zero.
@@ -125,7 +130,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.9.3...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/rodrigofelga/traste/compare/v1.9.3...v1.10.0
 [1.9.3]: https://github.com/rodrigofelga/traste/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/rodrigofelga/traste/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/rodrigofelga/traste/compare/v1.1.0...v1.9.1

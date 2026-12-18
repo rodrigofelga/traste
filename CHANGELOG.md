@@ -6,6 +6,13 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.9.3] — 2026-12-17
+
+- Em Escalas, Acompanhar mantém a batida enquanto você toca na tela. Verde indica acerto e o resultado aparece no final, inclusive zero.
+- Andamentos de 140, 160, 180 e 200 bpm, com tolerância para toques perto da batida.
+- Resposta no início do toque e som com menos atraso, usando as amostras do violão já carregadas. O som continua opcional.
+- Exemplo em ?view=acompanhar.
+
 ## [1.9.2] — 2026-12-17
 
 - No Treino de memória, Próximo leva sempre a um desafio diferente. Todas as posições da região aparecem antes de repetir.
@@ -118,7 +125,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.9.2...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.9.3...HEAD
+[1.9.3]: https://github.com/rodrigofelga/traste/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/rodrigofelga/traste/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/rodrigofelga/traste/compare/v1.1.0...v1.9.1
 [1.1.0]: https://github.com/rodrigofelga/traste/compare/v1.0.2...v1.1.0

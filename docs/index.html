@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">
-<meta name="traste-version" content="1.9.2">
+<meta name="traste-version" content="1.9.3">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -172,10 +172,14 @@ body:not(.audible) .requiresSound{display:none}
 .pwaNotice button,#updateCheck{padding:8px 12px;font-size:14px}
 #updateBanner:not([hidden]){position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;z-index:100;max-width:610px;box-shadow:0 4px 24px #172d2840}
 [hidden]{display:none!important}
+.compact .cell{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.compact .cell.tapGood .dot,.compact .cell.tapGood .openName{background:#087449;color:white;opacity:1}
+.compact .cell.tapTry{background-color:#ffe1a3}
+#tapScore{color:#096442;font-weight:700;margin-left:6px}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button id="soundToggle" class="right" role="switch" aria-checked="false" onclick="toggleSound(this)">Som<i aria-hidden="true"></i></button><button class="round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
-<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.9.2 instalado</b><br>No Treino de memória, Próximo agora leva sempre a um novo desafio.</span><button id="dismissNote">Entendi</button></aside>
-<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.9.2 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
+<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.9.3 instalado</b><br>Em Escalas, toque nas notas marcadas sem interromper a batida. Verde indica acerto. Veja seu resultado no final.</span><button id="dismissNote">Entendi</button></aside>
+<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.9.3 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
 <script src="./acoustic.js"></script>
 <script>
 const $=s=>document.querySelector(s), arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),join=(n,f)=>arr(n,f).join('')
@@ -221,6 +225,7 @@ let soundEnabled=false
 const waves=new Map()
 function toggleSound(button){
  soundEnabled=!soundEnabled
+ if(soundEnabled&&inPath())preparePathAudio()
  button.setAttribute('aria-checked',String(soundEnabled))
  document.body.classList.toggle('audible',soundEnabled)
  if(!soundEnabled){
@@ -359,6 +364,7 @@ function humanStrums(voicing,bpm,style){
 }
 function sampled(){return typeof guitarBank!=='undefined'}
 function silence(){
+ stopVoices()
  playId++
  player?.pause()
  if(clipUrl){URL.revokeObjectURL(clipUrl);clipUrl=null}
@@ -538,8 +544,76 @@ function pathHeader(){
 function pathTools(){
  if(!inPath())return '<p class="pathHint">As notas se repetem pelo braço. Escolha A ou B para ver uma oitava em ordem.</p>'
  const steps=route()
- return '<div class="pathTools">'+(pathMode===3?fretPicker():'')+'<p class="pathHint">'+(pathMode===3?'Mude a casa para mudar o tom. Troque a posição para manter '+spell(key,true)+' e começar em outra nota. Siga os números da corda grossa até a fina.':pathMode===1?'Siga os números. As notas apagadas também pertencem à escala.':'Mesmas alturas, outra digitação. Toque sem usar cordas soltas.')+'</p><div class="row pathActions">'+(guide?'<button onclick="beginGuide()">Reiniciar</button>':'<button class="primary" onclick="beginGuide()">Praticar</button>')+'<button id="autoPath" onclick="autoPath()">'+(clock!==null?'Pausar':'Acompanhar')+'</button><select aria-label="Velocidade em batidas por minuto" onchange="setBeat(+this.value)">'+[40,60,80,100,120].map(b=>'<option '+(beat===60000/b?'selected':'')+' value="'+b+'">'+b+' bpm</option>').join('')+'</select></div>'+(guide?'<div id=guided aria-live="polite"></div>':'<div class="pathStart"><b>1 · '+steps[0].n+'</b> · '+where(steps[0])+' → '+steps.length+' · '+steps.at(-1).n+'</div>')+'</div>'
+ return '<div class="pathTools">'+(pathMode===3?fretPicker():'')+'<p class="pathHint">'+(pathMode===3?'Mude a casa para mudar o tom. Troque a posição para manter '+spell(key,true)+' e começar em outra nota. Siga os números da corda grossa até a fina.':pathMode===1?'Siga os números. As notas apagadas também pertencem à escala.':'Mesmas alturas, outra digitação. Toque sem usar cordas soltas.')+'</p><div class="row pathActions">'+(guide?'<button onclick="beginGuide()">Reiniciar</button>':'<button class="primary" onclick="beginGuide()">Praticar</button>')+'<button id="autoPath" onclick="autoPath()">'+(clock!==null?'Pausar':'Acompanhar')+'</button><select aria-label="Velocidade em batidas por minuto" onchange="setBeat(+this.value)">'+[40,60,80,100,120,140,160,180,200].map(b=>'<option '+(beat===60000/b?'selected':'')+' value="'+b+'">'+b+' bpm</option>').join('')+'</select></div>'+(guide?'<div id=guided aria-live="polite"></div>':'<div class="pathStart"><b>1 · '+steps[0].n+'</b> · '+where(steps[0])+' → '+steps.length+' · '+steps.at(-1).n+'</div>')+'</div>'
 }
+// Reuse one low-latency output and one buffer per recorded guitar sample.
+let pathAudio=null
+const pathBuffers=new Map(),voices=new Set()
+function stopVoices(){
+ for(const source of voices)source.stop()
+ voices.clear()
+}
+function preparePathAudio(){
+ if(!soundEnabled||!sampled())return null
+ const Context=window.AudioContext||window.webkitAudioContext
+ if(!Context)return null
+ try{
+  if(!pathAudio||pathAudio.state==='closed'){
+   pathAudio=new Context({latencyHint:'interactive'})
+   pathBuffers.clear()
+  }
+  if(pathAudio.state!=='running')pathAudio.resume().catch(()=>{})
+  return pathAudio
+ }catch{return null}
+}
+function pathTone(m,automatic=false){
+ if(!soundEnabled)return
+ const ctx=preparePathAudio()
+ if(!ctx)return tone(m)
+ try{
+  const [wave,ratio]=pickSample(m)
+  if(!pathBuffers.has(wave)){
+   const buffer=ctx.createBuffer(1,wave.length,24000)
+   buffer.getChannelData(0).set(wave)
+   pathBuffers.set(wave,buffer)
+  }
+  const source=ctx.createBufferSource(),gain=ctx.createGain()
+  source.buffer=pathBuffers.get(wave)
+  source.playbackRate.value=ratio
+  source.connect(gain);gain.connect(ctx.destination)
+  const t=ctx.currentTime
+  gain.gain.setValueAtTime(automatic?.43:.86,t)
+  gain.gain.setTargetAtTime(0,t+Math.min(.28,beat*.00045),.075)
+  if(voices.size>=6){const first=voices.values().next().value;first.stop();voices.delete(first)}
+  voices.add(source)
+  source.onended=()=>voices.delete(source)
+  source.start(t);source.stop(t+.85)
+ }catch{tone(m)}
+}
+function pathPress(event,i,f,button){
+ if(event.type==='pointerdown'){
+  if(event.button!==0)return
+  button.pressedAt=event.timeStamp
+ }else if(event.detail&&button.pressedAt!=null){
+  button.pressedAt=null
+  return
+ }
+ hit(i,f,button)
+}
+function flashPath(el,match){
+ if(!el)return
+ clearTimeout(el.flashTimer)
+ el.classList.remove('tapGood','tapTry')
+ el.classList.add(match?'tapGood':'tapTry')
+ el.flashTimer=setTimeout(()=>el.classList.remove('tapGood','tapTry'),155)
+}
+function playTarget(){
+ const p=guide.steps[guide.index]
+ if(!p)return
+ guide.lastBeat=typeof performance==='undefined'?0:performance.now()
+ if(!guide.taps.has(guide.index))pathTone(p.m,true)
+}
+
 function pausePath(){
  if(clock!==null){clearInterval(clock);clock=null;const b=$('#autoPath');if(b)b.textContent='Continuar'}
 }
@@ -550,14 +624,14 @@ function autoPath(){
  if(clock!==null){pausePath();return}
  if(!guide||guide.index===guide.steps.length)beginGuide()
  const current=guide
- const play=()=>{const p=current.steps[current.index];if(p&&soundEnabled)tone(p.m)}
+ preparePathAudio()
  $('#autoPath').textContent='Pausar'
- play()
+ playTarget()
  clock=setInterval(()=>{
   if(guide!==current){pausePath();return}
   current.index++
   showStep()
-  play()
+  playTarget()
  },beat)
 }
 function offsetFor(path){
@@ -584,7 +658,7 @@ function pathBoard(){
  return '<div class="scroll compact '+(shift?'shifted':'')+'"'+layout.attr+'><div class="board">'+line+join(6,r=>join(6,k=>{
  const f=k+shift,i=5-r,n=(strings[i]+f)%12,step=path.findIndex(p=>p.f===f&&p.i===i)+1
  const dot=!f?openName(names[n],step):used.includes(n)?'<span class="dot '+(n===key?'root ':'')+(step?'activePath':'dimmed')+'">'+spell(n)+(step?'<sup>'+step+'</sup>':'')+'</span>':''
- return '<button class="cell '+(f?'':'open')+'" aria-label="'+(r+1)+'ª corda, casa '+f+'" style="--h:'+(1.5+r*.8)+'px" onclick="hit('+i+','+f+',this)">'+dot+'</button>'
+ return '<button class="cell '+(f?'':'open')+'" aria-label="'+(r+1)+'ª corda, casa '+f+'" style="--h:'+(1.5+r*.8)+'px" onpointerdown="pathPress(event,'+i+','+f+',this)" onclick="pathPress(event,'+i+','+f+',this)">'+dot+'</button>'
  }))+'</div><div class="nums">'+join(6,f=>fretLabel(f+shift))+'</div></div>'
 }
 
@@ -658,9 +732,10 @@ function lesson(){
  return heading+intro+'<div class="tiles path">'+path.map((p,i)=>'<span><button class="noteKey" onclick="tone('+p.m+')"><b>'+p.n+'</b>'+spell(p.m%12,true)+'</button></span>').join('')+'</div><p><b>Primeiro passo</b> · '+where(path[0])+'. Toque '+path[0].n+' e depois '+path[1].n+' na '+where(path[1])+'.</p><button class=primary onclick="beginGuide()">Praticar no braço '+icon(7)+'</button><details><summary>Como se forma essa escala?</summary><p>'+scaleIdeas[s]+'</p><b>'+steps.map(x=>['','S','T','T + S'][x]).join(' · ')+'</b><p>Na mesma corda, um semitom (S) vale uma casa e um tom (T) vale duas. Os intervalos acima começam na tônica.'+why+'</p><p>O sustenido (♯) sobe um semitom. O bemol (♭) desce um. Cada grau indica a posição da nota na escala.</p></details><details><summary>Onde tocar cada nota?</summary><p>A 1ª corda é a mais fina. A casa 0 é a corda solta. Este é um dos caminhos possíveis.</p>'+path.map((p,i)=>'<div class="row step"><b>'+(i+1)+' · '+p.n+'</b><span>'+where(p)+'</span></div>').join('')+'<p>Volte pelo mesmo caminho e tente repetir sem consultar a lista.</p></details></section>'
 }
 function beginGuide(){
+ preparePathAudio()
  pausePath();if(!pathMode)pathMode=1
  const up=route()
- guide={steps:up.concat(up.slice(0,-1).reverse()),index:0,top:up.length}
+ guide={steps:up.concat(up.slice(0,-1).reverse()),index:0,top:up.length,taps:new Set(),attempted:false}
  start=0;render()
  $('.panel').scrollIntoView({block:'start'})
 }
@@ -672,7 +747,7 @@ function showStep(wrong=false){
  if(prev)prev.classList.remove('targetNote')
  if(!p){
  const auto=clock!==null;pausePath();const btn=$('#autoPath');if(btn)btn.textContent='Acompanhar'
- box.innerHTML='<b>'+(auto?'Fim da demonstração':'Você completou a ida e a volta!')+'</b><p>Tente repetir no instrumento sem olhar.</p><button onclick="beginGuide()">Repetir</button>'
+ box.innerHTML='<b>'+(auto?(guide.attempted?'Você acompanhou '+guide.taps.size+' de '+steps.length+' notas':'Fim da demonstração'):'Você completou a ida e a volta!')+'</b><p>Tente repetir no instrumento sem olhar.</p><button onclick="beginGuide()">Repetir</button>'
  return
  }
  const cell=$('.board').querySelectorAll('button')[(5-p.i)*6+p.f-offsetFor(steps)]
@@ -681,13 +756,27 @@ function showStep(wrong=false){
  scroll.scrollLeft=Math.max(0,cell.offsetLeft-(scroll.clientWidth-cell.offsetWidth)/2)
  const delta=index?Math.abs(p.m-steps[index-1].m):0
  const tip=!index?(p.m%12===key?'Comece na tônica':'Comece em '+p.n):index===top-1?(pathMode===3?'Última nota · depois volte':'Oitava · 12 semitons acima do início'):index===steps.length-1?'De volta ao início':p.m===steps[0].m+12?'Uma oitava acima do início':(index<top?'Suba ':'Desça ')+(['','½ tom','1 tom','1 tom e meio'][delta]||delta+' semitons')
- box.innerHTML='<small>'+tip+' · '+(index<top?'Subida':'Volta')+' · '+(index+1)+' de '+steps.length+'</small><b>'+(wrong?'Tente de novo · ':'Toque ')+p.n+' · '+where(p)+'</b><progress max="'+steps.length+'" value="'+index+'"></progress>'
+ box.innerHTML='<small>'+tip+' · '+(index<top?'Subida':'Volta')+' · '+(index+1)+' de '+steps.length+' <span id="tapScore">'+(guide.taps.size?guide.taps.size+' ✓':'')+'</span></small><b>'+(wrong?'Tente de novo · ':'Toque ')+p.n+' · '+where(p)+'</b><progress max="'+steps.length+'" value="'+index+'"></progress>'
 }
-function checkStep(i,f){
- pausePath()
+function checkStep(i,f,el){
+ if(clock!==null){
+  const now=typeof performance==='undefined'?0:performance.now()
+  const elapsed=now-guide.lastBeat
+  const margin=Math.min(130,beat*.32)
+  const idx=guide.index
+  const matches=j=>guide.steps[j]?.i===i&&guide.steps[j].f===f
+  const target=matches(idx)?idx:elapsed>=beat-margin&&matches(idx+1)?idx+1:elapsed<margin&&matches(idx-1)?idx-1:-1
+  guide.attempted=true
+  if(target>=0)guide.taps.add(target)
+  flashPath(el,target>=0)
+  const score=$('#tapScore')
+  if(score)score.textContent=guide.taps.size+' ✓'+(target<0?' · Siga a marca':'')
+  return
+ }
  const p=guide.steps[guide.index]
  if(!p)return
  const correct=p.i===i&&p.f===f
+ flashPath(el,correct)
  if(correct)guide.index++
  showStep(!correct)
 }
@@ -1257,7 +1346,7 @@ if(jamActive()){
  $('main').innerHTML=h;return
 }
 if(guide){$('main').innerHTML=h;showStep();if(clock!==null)$('#autoPath').textContent='Pausar';return}
-if(inPath())h+='<p class="pathHint"><b>Praticar</b> espera seu toque na tela. <b>Acompanhar</b> avança sozinho para você tocar no instrumento. Cada batida corresponde a uma nota. Na volta, siga os números ao contrário.</p>'
+if(inPath())h+='<p class="pathHint"><b>Praticar</b> espera seu toque na tela. <b>Acompanhar</b> mantém o ritmo. Toque na nota marcada a cada batida ou acompanhe no instrumento. Verde indica acerto. Na volta, siga os números ao contrário.</p>'
 if(tab===1)h+=soloTip()
 h+=lesson()
 if(!tab)h+='<div class="row section"><h2>Posições de '+symbol()+'</h2><button class=link onclick="go(2)">Treinar acorde '+icon(7)+'</button></div><div class=cards>'+shapes.map((x,i)=>'<button class="card '+(pos==i?'selected':'')+'" onclick="choose('+i+');listen();$(\'.panel\').scrollIntoView({block:\'nearest\'})"><div class=row>Posição '+(i+1)+'<small>'+x.lo+'ª casa</small></div>'+diagram(x)+'</button>').join('')+'</div>'
@@ -1297,8 +1386,9 @@ function advance(){
 if(task.done){task=null;last='';render();return}
 miss=true;task.found=task.targets.slice();task.done=true;last='Observe as notas marcadas e siga para o próximo desafio.';render()}
 function hit(i,f,el){
-tone(strings[i]+f)
-if(guide){checkStep(i,f);return}
+if(inPath())pathTone(strings[i]+f)
+else tone(strings[i]+f)
+if(guide){checkStep(i,f,el);return}
 if(layerOn()){
  const n=(strings[i]+f)%12
  $('#heard').textContent=jamName(n)+' · '+(commonPitches().includes(n)?'Em comum · ':'')+(notes().includes(n)?'Acorde':layerNotes().includes(n)?'Escala':'Fora da escala')+' · '+(6-i)+'ª corda'
@@ -1352,6 +1442,8 @@ if(sharedLink){
  progression=[9,4].map(root=>({root,kind:0,scale:4}));measures=1
  tab=2;jamming=true;sequenceMode=true;loadSlot(0)
 }
+const tapLink=typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='acompanhar'
+if(tapLink){tab=1;key=0;s=0;pathMode=1;beat=600}
 const seqLink=typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='sequencia'&&sampled()
 if(seqLink){tab=2;jamming=true;sequenceMode=true;loadSlot(0)}
 const jamLink=typeof location!=='undefined' && new URLSearchParams(location.search).get('view')==='improviso'
@@ -1365,6 +1457,7 @@ if(shapeLink){tab=1;key=7;s=5;pathMode=3;firstFret=3}
 const midNeckLink=typeof location!=='undefined' && new URLSearchParams(location.search).get('view')==='scale-7-18'
 if(midNeckLink){tab=1;pathMode=0;start=6}
 window.addEventListener('pagehide',()=>{pausePath();stop()});render()
+if(tapLink) $('.pathActions')?.scrollIntoView?.({block:'start'})
 if(sharedLink) $('.sharedKeys')?.scrollIntoView?.({block:'center'})
 if(seqLink) $('.seqSwitch')?.scrollIntoView({block:'start'})
 if(bluesLink) $('.beatBox')?.scrollIntoView?.({block:'center'})

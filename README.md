@@ -1,8 +1,8 @@
 # Traste | Violão e guitarra
 
-App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.10.0
+App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.10.2
 
-Dicionário de acordes, escalas, lições guiadas no braço, treino progressivo e afinador em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
+Dicionário de acordes, escalas, lições guiadas no braço, treino progressivo, afinador e identificação de acordes em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
 
 ## Testar no Windows
 
@@ -10,7 +10,7 @@ Abra esta pasta no VS Code. Para uma prévia simples, abra docs/index.html no na
 
     py -m http.server 8080 --bind 127.0.0.1 --directory docs
 
-Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz todos os arquivos test*.cjs (17 suítes), por exemplo no PowerShell: Get-ChildItem -Filter test*.cjs | ForEach-Object { node $_.FullName }. Não é necessário npm install.
+Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz todos os arquivos test*.cjs (19 suítes, incluindo test-finder.cjs e test-audit.cjs do Identificar), por exemplo no PowerShell: Get-ChildItem -Filter test*.cjs | ForEach-Object { node $_.FullName }. Não é necessário npm install.
 
 ## Publicar pelo GitHub Desktop
 
@@ -33,6 +33,10 @@ O projeto usa versionamento semântico (MAJOR.MINOR.PATCH) e registra as mudanç
 ## Licença
 
 MIT. Consulte LICENSE antes de publicar. Não inclua credenciais nem informações pessoais no repositório.
+
+## Identificar acordes
+
+Em Identificar, toque uma nota para ver os acordes possíveis e siga a nota tracejada. O nome em vermelho indica que as notas formam o acorde. Antes disso, aparece como sugestão. Link direto: https://rodrigofelga.github.io/traste/?view=identificar
 
 ## Áudio do violão
 Amostras da University of Iowa, disponibilizadas por nbrosowsky em [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments/tree/master/samples/guitar-acoustic) sob [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). O Traste recortou, filtrou, ajustou o volume, mediu a afinação e comprimiu 20 amostras em 24 kHz. A licença MIT do código não substitui a licença dessas gravações. Preserve os créditos em qualquer redistribuição.

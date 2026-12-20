@@ -6,6 +6,14 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.10.2] — 2026-12-20
+
+- Nova aba Identificar. Toque uma nota e veja os acordes possíveis. A nota tracejada mostra o próximo passo.
+- 516 fórmulas nos 12 tons, com nomes alternativos e inversões, até a 24ª casa.
+- Completar cordas soltas é opcional, e cada corda pode ser silenciada.
+- Acordes incompletos aparecem como sugestão. O nome só fica em vermelho quando as notas formam o acorde.
+- A versão 1.10.1 não foi publicada.
+
 ## [1.10.0] — 2026-12-17
 
 - Tela cheia no celular em Escalas → Caminho A, Caminho B e Por casa. Vire o aparelho e pratique com o braço na horizontal, como no violão.
@@ -130,7 +138,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.10.0...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.10.2...HEAD
+[1.10.2]: https://github.com/rodrigofelga/traste/compare/v1.10.0...v1.10.2
 [1.10.0]: https://github.com/rodrigofelga/traste/compare/v1.9.3...v1.10.0
 [1.9.3]: https://github.com/rodrigofelga/traste/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/rodrigofelga/traste/compare/v1.9.1...v1.9.2

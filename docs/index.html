@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">
-<meta name="traste-version" content="1.10.0">
+<meta name="traste-version" content="1.10.2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -211,10 +211,44 @@ body.stage .compact .cell{height:auto;min-height:0;touch-action:none}
 body.stage .compact .dot{width:clamp(26px,9vmin,40px);height:clamp(26px,9vmin,40px)}
 @media(orientation:landscape) and (max-width:760px),(orientation:portrait) and (max-height:760px){body.stage .panel{grid-template-rows:48px minmax(0,1fr)}body.stage .identity{display:none}body.stage #guided>small{font-size:0}body.stage #tapScore{font-size:11px;margin:0}body.stage #guided>b,body.stage .pathStart{white-space:normal;font-size:12px;line-height:1.15}}
 @media(orientation:landscape) and (max-width:660px),(orientation:portrait) and (max-height:660px){body.stage .pathActions{gap:4px}body.stage .pathActions>*{padding:6px 5px;font-size:11px}body.stage .pathActions select{max-width:76px}body.stage #guided>b{font-size:11px}}
+.finderTitle{margin-bottom:18px;gap:6px;flex-wrap:wrap}
+.finderTitle button,.finderNav button,.finderBtns button,.finderNav select{font-size:14px;padding:9px 12px}
+#finder{max-width:100%}
+.finderResult{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
+.finderResult strong{color:var(--tonic);font-size:clamp(32px,5vw,46px);letter-spacing:-1px}
+.finderResult .finderEmpty{color:var(--note)}
+.finderResult h2{font-size:clamp(19px,3vw,24px);margin:0 0 4px}
+.finderResult small{font-size:16px}
+.finderInfo,.finderKey{font-size:14px;color:#475567;line-height:1.45}
+.finderInfo{margin:6px 0 14px;min-height:22px}
+.finderNav,.finderBoard,.fingering{max-width:100%;width:100%}
+.finderNav{margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.finderNav .group{gap:4px}
+.finderNav select{width:auto;padding:6px}
+.finderNav button{min-height:40px}
+.fingering{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
+.fingering button{flex-direction:column;padding:7px 0;gap:4px;color:#596575;font-size:17px}
+.fingering small{margin:0;color:inherit;font-size:12px}
+.fingering .picked{background:#e8f2f8;color:#0d527b;border-color:#a6c7db}
+.finderBtns{display:flex;gap:8px;flex-wrap:wrap}
+#finder .openName.fRoot,#finder .openName.fPlayed{color:white;background:var(--tonic);padding:5px;border:1px solid white;border-radius:5px}
+#finder .openName.fPlayed{background:var(--note)}
+@media(max-width:1020px){nav button{padding:7px;gap:5px}nav{gap:0}}
+@media(min-width:681px) and (max-width:915px){nav button{flex-direction:column;font-size:12px}.bar{gap:6px}}
+@media(max-width:680px){nav button{padding:6px 2px;font-size:clamp(10px,3vw,12px)}.finderTitle h1{font-size:22px}.finderTitle button{font-size:12px;padding:6px}.finderInfo{min-height:41px}.finderNav select,.finderNav button,.finderBtns button{font-size:13px;padding:7px}.finderKey{font-size:12px}.fingering small{font-size:11px}.finderResult{gap:10px}}
+.finderPicks{display:flex;gap:6px;align-items:center;min-height:44px;margin:0 0 12px;overflow-x:auto;color:#586571;font-size:14px}
+.finderPicks button,.finderPicks select{flex:none;width:auto;padding:7px 12px;min-height:40px;font-size:14px}
+.finderPicks select{max-width:120px}
+.finderPicks button[aria-pressed=true]{background:#21364a;color:white;border-color:#21364a}
+#finder .finderGhost{background:#fff7e7;color:#833802;border:2px dashed #a34510;pointer-events:none}
+#finder .finderResult strong:empty{display:none}
+#finder .finderResult strong{font-size:clamp(25px,4vw,40px);overflow-wrap:anywhere}
+#finder .finderResult h2{font-size:clamp(17px,3vw,22px)}
+@media(max-width:470px){.finderPicks button,.finderPicks select{padding:6px 9px;font-size:13px}.finderPicks select{max-width:110px}}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button id="soundToggle" class="right" role="switch" aria-checked="false" onclick="toggleSound(this)">Som<i aria-hidden="true"></i></button><button class="round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
-<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.10.0 instalado</b><br>Em Escalas, escolha um caminho, toque em Tela cheia e vire o celular para praticar como no violão.</span><button id="dismissNote">Entendi</button></aside>
-<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.10.0 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
+<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.10.2 instalado</b><br>Em Identificar, toque uma nota para ver sugestões e siga a nota tracejada.</span><button id="dismissNote">Entendi</button></aside>
+<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.10.2 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
 <script src="./acoustic.js"></script>
 <script>
 const $=s=>document.querySelector(s), arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),join=(n,f)=>arr(n,f).join('')
@@ -1394,8 +1428,160 @@ function alignWindow(){
   }
  }
 }
+const finderTypes=chords.concat([
+ ['Quinta','5',0,7],['Sétima suspensa','7sus4',0,5,7,10],
+ ['Sétima diminuta','dim7',0,3,6,9],['Menor com sétima maior','m(7M)',0,3,7,11],
+ ['Maior com nona adicionada','add9',0,4,7,2],['Menor com nona adicionada','m(add9)',0,3,7,2],
+ ['Sexta com nona','6/9',0,4,7,9,2],['Nona dominante','9',0,4,7,10,2],
+ ['Maior com sétima maior e nona','7M(9)',0,4,7,11,2],['Menor com nona','m9',0,3,7,10,2],
+ ['Sétima com nona bemol','7(♭9)',0,4,7,10,1],['Sétima com nona aumentada','7(♯9)',0,4,7,10,3],
+ ['Sétima com quinta diminuta','7(♭5)',0,4,6,10],['Sétima com quinta aumentada','7(♯5)',0,4,8,10],
+ ['Maior com 11ª','add11',0,4,7,5],['Maior com 11ª sem quinta','add11(no5)',0,4,5],
+ ['Maior com nona bemol adicionada','(add♭9)',0,4,7,1],
+ ['Sétima sem quinta','7(no5)',0,4,10],['Menor com sétima sem quinta','m7(no5)',0,3,10],
+ ['Sétima maior sem quinta','7M(no5)',0,4,11],['Menor com 11ª adicionada','m(add11)',0,3,7,5],
+ ['Menor com 11ª','m11',0,3,7,10,2,5],['Décima primeira','11',0,4,7,10,2,5],
+ ['Décima terceira sem 11ª','13',0,4,7,10,2,9],['Nona sem quinta','9(no5)',0,4,10,2],
+ ['Menor com nona sem quinta','m9(no5)',0,3,10,2],['Maior com nona sem quinta','7M(9,no5)',0,4,11,2],
+ ['Sétima com quarta e nona','9sus4',0,5,7,10,2],['Maior com 11ª aumentada','add♯11',0,4,7,6],
+ ['Menor com sexta e nona','m6/9',0,3,7,9,2],['Maior com 7ª maior e 11ª aumentada','7M(♯11)',0,4,7,11,6]
+])
+let fingering=Array(6).fill(-1),finderStart=0
+function sounding(a){return a.flatMap((f,i)=>f<0?[]:[strings[i]+f])}
+const pitchMask=pcs=>pcs.reduce((mask,p)=>mask|1<<(p%12),0)
+const finderBank=names.flatMap((name,root)=>finderTypes.map(([title,suffix,...steps],kind)=>{
+ const tones=steps.map(d=>(root+d)%12)
+ return {root,kind,tones,mask:pitchMask(tones),symbol:name+suffix,title:pt[root]+' '+title.toLowerCase()}
+}))
+// Exact matches depend only on the distinct pitches and actual lowest pitch.
+function identifyChord(pitches){
+ if(!pitches.length)return []
+ const mask=pitchMask(pitches),bass=Math.min(...pitches)%12
+ return finderBank.filter(x=>x.mask===mask).map(x=>({...x,bass,
+  symbol:x.symbol+(bass===x.root?'':'/'+names[bass]),
+  title:x.title+(bass===x.root?'':' com baixo em '+pt[bass])
+ })).sort((a,b)=>Number(a.root!==bass)-Number(b.root!==bass)||a.kind-b.kind)
+}
+let finderChoice=-1
+function finderOptions(mask,bass){
+ if(!mask)return []
+ const rank=x=>(x.root===bass?0:16)+(x.kind<2?0:x.kind===2||x.kind===3||x.kind===4?2:5)+x.tones.length*2+(x.kind>=26?5:0)
+ return finderBank.filter(x=>(x.mask&mask)===mask)
+  .sort((a,b)=>rank(a)-rank(b)||a.kind-b.kind||a.root-b.root)
+}
+function chooseFinder(id){
+ finderChoice=+id
+ refreshFinder()
+}
+function finderAdvice(shape,added,pitches,pcs,best,other){
+ const manual=sounding(fingering),mask=pitchMask(manual)
+ const options=finderOptions(mask,Math.min(...manual)%12)
+ const chosen=finderBank[finderChoice]
+ const target=options.includes(chosen)?chosen:best?finderBank.find(x=>x.root===best.root&&x.kind===best.kind):options[0]
+ const done=target&&target.mask===pitchMask(pitches)
+ const missing=target?target.tones.filter(n=>!(pitchMask(pitches)&1<<n)):[]
+ const actual=done? [best,...other].find(x=>x.root===target.root&&x.kind===target.kind):null
+ let main=actual?.symbol||target?.symbol||'',heading=actual?.title||(target?'Sugestão · '+target.title:mask?'Notas selecionadas':'Monte seu acorde')
+ let hint='Marque uma nota para ver os acordes possíveis.'
+ let ghost=null
+ if(mask&&!target){
+  const simple=finderBank.map(x=>({x,extra:pcs.filter(n=>!(x.mask&1<<n)),need:x.tones.filter(n=>!pcs.includes(n))}))
+   .sort((a,b)=>a.extra.length+a.need.length-b.extra.length-b.need.length||Number(b.x.root===Math.min(...pitches)%12)-Number(a.x.root===Math.min(...pitches)%12)||a.x.kind-b.x.kind)[0]
+  hint='Para formar '+simple.x.symbol+', retire '+simple.extra.map(n=>names[n]).join(', ')+(simple.need.length?' e acrescente '+simple.need.map(n=>names[n]).join(', '):'')+'.'
+ }else if(done){
+  hint=added.length?'Toque também as cordas soltas '+added.join(', ')+'.':other.length?'Também pode ser '+[best,...other].filter(x=>x!==actual).map(x=>x.symbol).join(' · '):actual.root!==actual.bass?'A nota depois da barra é a mais grave.':'A tônica está em vermelho.'
+  if(finderTypes[target.kind][1]==='(add♭9)'){
+   const i=shape.findIndex((f,i)=>f>0&&(strings[i]+f)%12===(target.root+1)%12)
+   if(i>=0)hint='Para '+names[target.root]+' maior, mova a '+(6-i)+'ª corda da casa '+shape[i]+' para '+(shape[i]-1)+'.'
+  }
+  if(finderTypes[target.kind][1]==='add11(no5)')hint='Sem a quinta. Acrescente '+names[(target.root+7)%12]+' para formar '+names[target.root]+'add11.'
+ }else if(target){
+  const free=shape.map((f,i)=>f<0&&!finderMuted.has(i))
+  const anchor=shape.find(f=>f>0)||finderStart
+  const familiar=finderPatterns.find(a=>a.every((f,i)=>shape[i]>=0?f===shape[i]:!finderMuted.has(i)||f<0)&&pitchMask(sounding(a))===target.mask&&Math.min(...sounding(a))%12===target.root)
+  const spots=[]
+  for(let i=0;i<6;i++)if(free[i])for(let f=finderStart;f<finderStart+6;f++){
+   const n=(strings[i]+f)%12
+   if(missing.includes(n))spots.push({i,f,n,score:(familiar?.[i]===f?-100:0)+(strings[i]+f<Math.min(...pitches)&&n!==target.root?70:0)+missing.indexOf(n)*10+(f?Math.abs(f-anchor):0)+(f===0?2:0)+i/10})
+  }
+  ghost=spots.sort((a,b)=>a.score-b.score)[0]
+  hint=(missing.length===1?'Falta ':'Faltam ')+missing.map(n=>names[n]).join(' · ')+'. '
+  if(ghost)hint+='Tente '+names[ghost.n]+' na '+(6-ghost.i)+'ª corda'+(ghost.f?', casa '+ghost.f: ' solta')+'.'
+  else hint+=free.some(Boolean)?'Veja outras casas.':'Libere uma corda.'
+ }
+ const id=x=>finderBank.indexOf(x)
+ const picks=target?[target,...options.filter(x=>x!==target)].slice(0,3):[]
+ const chips=picks.map(x=>'<button data-finder="pick'+id(x)+'" aria-pressed="'+(x===target)+'" onclick="chooseFinder('+id(x)+')">'+x.symbol+'</button>').join('')
+ const more=options.length>3?'<select data-finder="list" aria-label="Todas as opções de acorde" onchange="chooseFinder(this.value)"><option value="" disabled selected>Ver '+options.length+'</option>'+options.map(x=>'<option value="'+id(x)+'">'+x.symbol+' · '+x.tones.map(n=>names[n]).join(' ')+'</option>').join('')+'</select>':''
+ const sub=pcs.length?pcs.map(n=>names[n]).join(' · '):'Toque nas casas ou nas cordas soltas.'
+ const html='<div class="finderResult" role="status"><strong class="'+(done?'':'finderEmpty')+'">'+main+'</strong><div><h2>'+heading+'</h2><small>'+sub+'</small></div></div><p class="finderInfo">'+hint+'</p><div class="finderPicks" role="group" aria-label="Acordes possíveis">'+(chips+more||(!mask?'Exemplos de acordes · C, G, Am':'Experimente outra posição.'))+'</div>'
+ return {html,ghost,actual}
+}
+// Match every fretted finger, then fill only the open strings of a known voicing.
+const finderPatterns=['320003','320033','x32310','x32011','x33210','xx3210','x21202','x24232','x24432','x24442','x02203','022030','020130','x02213','x02013','3x0033','3x0003','xx0233','x32010','x32013','xx0232','022100','x02220','x02210','022000','xx0231','320001','xx0212','020100','x02020','x02010','xx0211','xx0222','x02200','x02230','xx0230','x32033'].map(s=>[...s].map(x=>x==='x'?-1:+x))
+let autoOpen=true
+const finderMuted=new Set()
+function finderShape(){
+ if(!autoOpen)return fingering
+ const pattern=finderPatterns.find(a=>a.every((f,i)=>Math.max(0,f)===Math.max(0,fingering[i])))
+ const candidate=fingering.map((f,i)=>f<0&&pattern?.[i]===0&&!finderMuted.has(i)?0:f)
+ return finderChoice>=0&&pitchMask(sounding(candidate))!==finderBank[finderChoice].mask?fingering:candidate
+}
+function finderTap(i,f){
+ const current=finderShape()[i]
+ fingering[i]=current===f?-1:f
+ const marked=pitchMask(sounding(fingering))
+ if(!marked||(finderChoice>=0&&(finderBank[finderChoice].mask&marked)!==marked))finderChoice=-1
+ if(current===f&&f===0)finderMuted.add(i)
+ else finderMuted.delete(i)
+ if(fingering[i]>=0&&soundEnabled)pathTone(strings[i]+f)
+ refreshFinder()
+}
+function refreshFinder(){
+ const focus=document.activeElement?.getAttribute?.('data-finder')
+ const panel=$('#finder')
+ panel.innerHTML=finderContent()
+ if(focus)panel.querySelector('[data-finder="'+focus+'"]')?.focus({preventScroll:true})
+}
+function finderExample(){
+ finderChoice=-1;finderMuted.clear();finderStart=0;fingering=[-1,3,2,0,1,0];refreshFinder()
+}
+function clearFinder(){
+ finderChoice=-1;finderMuted.clear();fingering.fill(-1);finderStart=0;stopVoices();refreshFinder()
+}
+function finderHear(){
+ const notes=sounding(finderShape())
+ if(notes.length&&soundEnabled)playNotes(notes.map((m,i)=>[m,.027*i,.78]))
+}
+function finderDictionary(){
+ const matches=identifyChord(sounding(finderShape()))
+ const match=matches.find(x=>x.kind===finderBank[finderChoice]?.kind&&x.root===finderBank[finderChoice]?.root)||matches[0]
+ if(match&&match.kind<chords.length){key=match.root;c=match.kind;go(0)}
+}
+function finderContent(){
+ const shape=finderShape(),added=shape.flatMap((f,i)=>f===0&&fingering[i]<0?[(6-i)+'ª ('+names[strings[i]%12]+')']:[])
+ const pitches=sounding(shape),pcs=[...new Set(pitches.map(m=>m%12))]
+ const [best,...other]=identifyChord(pitches)
+ const {html:answer,ghost,actual}=finderAdvice(shape,added,pitches,pcs,best,other)
+ const lane=finderStart===0
+ const grid=fretLayout(finderStart,6)
+ const board='<div class="scroll compact finderBoard '+(lane?'':'shifted')+'"'+grid.attr+'><div class="board">'+join(6,r=>join(6,col=>{
+  const i=5-r,f=finderStart+col,n=(strings[i]+f)%12,on=shape[i]===f,root=actual?.root===n
+  const mark=ghost?.i===i&&ghost.f===f?'<span class="dot finderGhost">'+names[n]+'</span>':!f?'<span class="openName '+(on?(root?'fRoot':'fPlayed'):'')+'">'+names[n]+'</span>':on?'<span class="dot '+(root?'root':'')+'">'+names[n]+'</span>':''
+  return '<button type="button" class="cell '+(f?'':'open')+'" data-finder="'+i+'-'+f+'" aria-pressed="'+on+'" aria-label="'+(r+1)+'ª corda, '+(f?'casa '+f:'solta')+', '+names[n]+'" style="--h:'+(1.5+r*.8)+'px" onclick="finderTap('+i+','+f+')">'+mark+'</button>'
+ }))+'</div><div class="nums">'+join(6,j=>fretLabel(j+finderStart))+'</div></div>'
+ const summary='<div class="fingering">'+shape.map((f,i)=>'<button data-finder="s'+i+'" aria-label="'+(6-i)+'ª corda, '+(f<0?'tocar solta':'silenciar')+'" class="'+(f<0?'':'picked')+'" onclick="finderTap('+i+','+(f<0?0:f)+')"><small>'+(6-i)+'ª · '+names[strings[i]%12]+'</small><b>'+(f<0?'×':f)+'</b></button>').join('')+'</div>'
+ const nav='<div class="row finderNav"><div class="group"><button class="arrow" data-finder="prev" aria-label="Casas anteriores" onclick="finderStart=Math.max(0,finderStart-4);refreshFinder()" '+(!finderStart?'disabled':'')+'>'+icon(5)+'</button><select data-finder="range" aria-label="Casas visíveis" onchange="finderStart=+this.value;refreshFinder()">'+join(20,i=>'<option value="'+i+'" '+(finderStart===i?'selected':'')+'>Casas '+i+' – '+(i+5)+'</option>')+'</select><button class="arrow" data-finder="next" aria-label="Próximas casas" onclick="finderStart=Math.min(19,finderStart+4);refreshFinder()" '+(finderStart===19?'disabled':'')+'>'+icon(6)+'</button></div><button data-finder="clear" onclick="clearFinder()">Limpar</button></div>'
+ const buttons='<div class="finderBtns"><button class="primary requiresSound" onclick="finderHear()" '+(!pitches.length?'disabled':'')+'>'+icon(4)+'Ouvir</button>'+(actual&&actual.kind<chords.length?'<button onclick="finderDictionary()">Ver em Acordes</button>':'')+'<button onclick="finderExample()">Exemplo de Dó</button></div>'
+ return answer+nav+board+summary+'<p class="finderKey">× silêncio &nbsp; · &nbsp; 0 corda solta &nbsp; · &nbsp; 1–24 casa</p><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:600;cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:#22384b" data-finder="auto" '+(autoOpen?'checked':'')+' onchange="finderChoice=-1;autoOpen=this.checked;refreshFinder()">Completar cordas soltas</label>'+buttons
+}
+function finderView(){
+ return '<div class="row finderTitle"><h1>Qual é o acorde?</h1><button aria-pressed="'+reversed+'" onclick="flipBoard()">Inverter braço</button></div><section id="finder" class="panel">'+finderContent()+'</section><section class="panel lesson"><h2>Como descobrir um acorde</h2><p>Uma nota cabe em vários acordes. Escolha uma sugestão e toque na nota tracejada. O nome em vermelho indica que as notas formam o acorde. As opções consideram as notas que você marcou. Ao escolher uma opção, você pode seguir a mesma sugestão enquanto acrescenta notas compatíveis.</p><p>Para montar <b>Sol maior (G)</b>, marque a casa 3 nas duas cordas Mi e a casa 2 na corda Lá. Com <b>Completar cordas soltas</b>, o app inclui Ré, Sol e Si. O desenho fica <b>3 2 0 0 0 3</b>. Desative a opção para usar só as notas marcadas.</p><p> Nos seis botões abaixo do braço, toque em × para incluir a corda solta ou no número para silenciá-la.</p><p>Experimente o exemplo de Dó. Da corda mais grossa para a mais fina, o desenho é <b>× 3 2 0 1 0</b>. Toque em × na 6ª corda. O Mi agora é a nota mais grave e o nome muda para <b>C/E</b>.</p><p>O nome depende das notas e do contexto da música. A barra indica a nota mais grave em uma inversão. “no5” indica que falta a quinta. Ative <b>Som</b> para ouvir o desenho.</p></section>'
+}
+
 function renderContent(){
-$('nav').innerHTML=['Acordes','Escalas','Treino','Afinador'].map((x,i)=>'<button class="'+(tab==i?'on':'')+'" onclick="go('+i+')">'+icon(i)+x+'</button>').join('')
+$('nav').innerHTML=['Acordes','Escalas','Treino','Afinador','Identificar'].map((x,i)=>'<button class="'+(tab==i?'on':'')+'" onclick="go('+i+')">'+(i===4?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>':icon(i))+x+'</button>').join('')
+if(tab===4){$('main').innerHTML=finderView();return}
 let title=['Dicionário de acordes','Escalas',jamming?'Treino de improviso':'Treino de memória','Afinador'][tab]
 let h='<div class="row title"><h1>'+title+'</h1>'+(tab<2||jamActive()?'<button class="primary requiresSound" onclick="listen()">'+icon(4)+'Ouvir'+(innerWidth>680?tab===1?' escala':' acorde':'')+'</button>':'')+'</div>'
 if(tab==3){$('main').innerHTML=h+tune();return}
@@ -1511,6 +1697,7 @@ if(sharedLink){
  progression=[9,4].map(root=>({root,kind:0,scale:4}));measures=1
  tab=2;jamming=true;sequenceMode=true;loadSlot(0)
 }
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='identificar')tab=4
 const tapLink=typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='acompanhar'
 if(tapLink){tab=1;key=0;s=0;pathMode=1;beat=600}
 const seqLink=typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='sequencia'&&sampled()

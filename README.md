@@ -1,6 +1,6 @@
 # Traste | Violão e guitarra
 
-App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.10.2
+App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.11.0
 
 Dicionário de acordes, escalas, lições guiadas no braço, treino progressivo, afinador e identificação de acordes em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
 
@@ -10,7 +10,7 @@ Abra esta pasta no VS Code. Para uma prévia simples, abra docs/index.html no na
 
     py -m http.server 8080 --bind 127.0.0.1 --directory docs
 
-Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz todos os arquivos test*.cjs (19 suítes, incluindo test-finder.cjs e test-audit.cjs do Identificar), por exemplo no PowerShell: Get-ChildItem -Filter test*.cjs | ForEach-Object { node $_.FullName }. Não é necessário npm install.
+Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz todos os arquivos test*.cjs (20 suítes, incluindo test-finder.cjs e test-audit.cjs do Identificar e test-onboarding.cjs da apresentação), por exemplo no PowerShell: Get-ChildItem -Filter test*.cjs | ForEach-Object { node $_.FullName }. Não é necessário npm install.
 
 ## Publicar pelo GitHub Desktop
 
@@ -33,6 +33,10 @@ O projeto usa versionamento semântico (MAJOR.MINOR.PATCH) e registra as mudanç
 ## Licença
 
 MIT. Consulte LICENSE antes de publicar. Não inclua credenciais nem informações pessoais no repositório.
+
+## Primeira visita
+
+Quem abre o Traste pela primeira vez vê uma apresentação de seis telas. Ela aparece uma vez só. Quem já usa o app não é interrompido. Para rever, abra a ajuda (?) e toque em Rever apresentação.
 
 ## Identificar acordes
 

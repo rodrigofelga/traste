@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">
-<meta name="traste-version" content="1.10.2">
+<meta name="traste-version" content="1.11.0">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -247,8 +247,123 @@ body.stage .compact .dot{width:clamp(26px,9vmin,40px);height:clamp(26px,9vmin,40
 @media(max-width:470px){.finderPicks button,.finderPicks select{padding:6px 9px;font-size:13px}.finderPicks select{max-width:110px}}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button id="soundToggle" class="right" role="switch" aria-checked="false" onclick="toggleSound(this)">Som<i aria-hidden="true"></i></button><button class="round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
-<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.10.2 instalado</b><br>Em Identificar, toque uma nota para ver sugestões e siga a nota tracejada.</span><button id="dismissNote">Entendi</button></aside>
-<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.10.2 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
+<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.11.0 instalado</b><br>Abra a ajuda (?) e toque em Rever apresentação para conhecer o Traste.</span><button id="dismissNote">Entendi</button></aside>
+<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><h2>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.11.0 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
+<!-- Before the samples, so a first visit on a slow network opens on the tour. -->
+<script data-traste-tour>
+;(()=>{
+'use strict'
+const flag='traste.onboarding.v1'
+const legacy=['traste','traste.seenVersion','traste.feel','traste.progression','traste.jamBpm','traste.orientation']
+function get(k){for(const key of ['localStorage','sessionStorage'])try{const v=window[key].getItem(k);if(v!==null)return v}catch{}return null}
+function remember(value){for(const key of ['localStorage','sessionStorage'])try{window[key].setItem(flag,value);return}catch{}}
+const help=document.getElementById('help')
+if(!help||typeof help.showModal!=='function')return
+const replay=document.createElement('button')
+replay.type='button'
+replay.textContent='Rever apresentação'
+replay.onclick=()=>openTour(false)
+help.querySelector('h2')?.after(replay)
+function openTour(auto){
+if(document.getElementById('traste-tour'))return
+const dialog=document.createElement('dialog')
+dialog.id='traste-tour'
+dialog.setAttribute('aria-label','Primeiros passos no Traste')
+dialog.style.cssText='position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;border:0;padding:0;border-radius:0;background:#f1f1ed;overflow:auto;overscroll-behavior:contain;outline:none'
+const host=document.createElement('div'),shadow=host.attachShadow({mode:'open'})
+const css="\nbutton:focus:not(:focus-visible){outline:none}*{box-sizing:border-box}.wrapper{margin:0;background:#f1f1ed;display:grid;place-items:center;min-height:100vh;min-height:100dvh;font:16px Arial,sans-serif;color:#1d3043}main{width:min(100%,390px);position:relative;height:clamp(570px,94dvh,710px);overflow:hidden;isolation:isolate;border-radius:32px;box-shadow:0 15px 55px #14213019}\nsection{position:absolute;inset:0;background:#fffefa;display:flex;flex-direction:column;padding:24px;align-items:center;text-align:center;mix-blend-mode:plus-lighter}\n.dark{color:white;background:#1d3043}\nheader,footer{display:flex;align-items:center;width:100%;gap:9px}header{font-size:24px;font-weight:900;letter-spacing:-1px}button{border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:bold;cursor:pointer;min-height:44px;touch-action:manipulation}header button{margin-left:auto;font-size:14px}\nsvg.art{min-height:0;width:100%;flex:1;margin:8px auto;max-height:310px}\narticle{height:185px;flex-shrink:0}small{font-weight:bold;color:#a74612;font-size:11px;letter-spacing:1.8px}.dark small,b{color:#ff8a48}h1{font-size:clamp(24px,7.7vw,29px);letter-spacing:-1.1px;margin:12px 0;line-height:1.1}p{font-size:15px;line-height:1.5;margin:0 auto;color:#526172;max-width:305px}.dark p{color:#dce3eb}\nnav{display:flex;margin:0 auto 6px}nav button{padding:0 5px}nav i{display:block;width:7px;height:7px;border-radius:10px;background:currentColor;opacity:.22}nav [aria-current] i{opacity:1;background:#fd7837;width:26px}footer button{border:1px solid #d6dce1;border-radius:15px;height:52px;width:52px;font-size:20px}footer button:last-child{flex:1;background:#ff803c;color:#17293a;font-size:16px;border:none}aside{font-size:12px;opacity:.74;margin-top:13px}\n@media(max-width:440px){main{height:max(570px,100dvh);border-radius:0}section{padding:18px 22px max(20px,env(safe-area-inset-bottom))}}\n"
+shadow.innerHTML='<style>'+css+' .wrapper{min-height:100vh;min-height:100dvh}main{touch-action:pan-y pinch-zoom}section{padding-top:max(18px,env(safe-area-inset-top))}article{height:auto;min-height:185px}nav,header,footer,aside{flex-shrink:0}svg.art{min-height:90px}h1:focus{outline:none} @media(max-width:350px){main{min-height:620px}section{padding-inline:14px}p{font-size:14px}}</style><div class="wrapper"><main></main></div>'
+dialog.append(host)
+const root=shadow.querySelector('main'),range=n=>Array.from({length:n},(_,i)=>i)
+const pick='<svg width="33" height="37" viewBox="0 0 40 44"><path d="M20 2C6 2 0 8 3 19C6 30 15 42 20 42S34 30 37 19C40 8 34 2 20 2Z" fill="#fb7938"/><path d="M10 17v5M15 12v15M20 9v21M25 12v15M30 17v5" stroke="#203449" stroke-width="2.7" stroke-linecap="round"/></svg>'
+const guitar=`<g transform="translate(166 127) rotate(32)">
+<path d="M-12-110L-18-135Q0-143 18-135L12-110Z" fill="#dc8d54"/><path d="M-10-113H10L14-22H-14Z" fill="#79472f"/>
+${range(11).map(i=>`<path d="M-11 ${-105+i*7.3}h22" stroke="#edc597"/>`).join('')}
+${range(3).map(i=>`<circle cx="-18" cy="${-131+8*i}" r="3.3" fill="#e6e7e0"/><circle cx="18" cy="${-131+8*i}" r="3.3" fill="#e6e7e0"/>`).join('')}
+<path d="M-12-38C-44-51-61-25-48 0C-41 14-54 16-62 33C-83 82-39 105 0 105C39 105 83 82 62 33C54 16 41 14 48 0C61-25 44-51 12-38Z" fill="#f6ba76" stroke="#ffdbad" stroke-width="2"/>
+<circle cy="15" r="25" fill="none" stroke="#915024" stroke-width="2"/><circle cy="15" r="21" fill="#213448"/>
+<path d="M22 6Q49 8 38 45Q27 53 19 40Q30 22 22 6Z" fill="#6d3926"/><rect x="-24" y="61" width="48" height="12" rx="4" fill="#563220"/>
+${range(6).map(i=>`<path d="M${-7.5+i*3} -130L${-12.5+i*5} 66" stroke="#f5ead4" stroke-width=".7"/>`).join('')}</g>`
+function neck(scale){
+const pts=scale?[[166,96,'C'],[300,120,'D'],[209,120,'E'],[166,120,'F'],[300,144,'G'],[209,144,'A'],[300,168,'B'],[252,168,'C']]:[[166,96,'C'],[209,120,'E'],[300,144,'G'],[252,168,'C'],[300,192,'E']]
+return `<g transform="translate(9 10) scale(.92) rotate(-10 160 132)"><rect x="14" y="60" width="300" height="144" rx="6" fill="#f2ce98"/><path d="M275 60h39v144h-39" fill="#633c29"/>
+${range(6).map(i=>`<path d="M${16+i*43} 60v144" stroke="#997453" stroke-width="3"/><path d="M14 ${72+24*i}h300" stroke="#fff" stroke-width="${4-i*.5}"/><path d="M14 ${74+24*i}h300" stroke="#665a50"/>`).join('')}
+${scale?'<path d="M166 96Q232 103 300 120Q233 130 166 120Q229 144 300 144Q257 152 209 144Q260 164 300 168Q276 174 252 168" fill="none" stroke="black" opacity=".55" stroke-width="2"/>':''}
+${pts.map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="12" fill="${n==='C'?'#bc3023':'#12618a'}" stroke="white"/><text x="${x}" y="${y+4}" font-size="12" text-anchor="middle" fill="white" font-weight="bold">${n}</text>`).join('')}</g>`}
+const practice='<path d="M91 217L128 40H192L229 217Z" stroke="#203449" stroke-width="13" fill="#fff9ec" stroke-linejoin="round"/><path d="M160 50v145" stroke="#213448" stroke-width="5"/><path d="M160 184L123 65" stroke="#c87135" stroke-width="6"/><rect x="116" y="81" width="32" height="36" rx="5" fill="#fb7938" transform="rotate(-17 132 99)"/><circle cx="160" cy="184" r="12" fill="#fb7938"/><rect x="193" y="176" width="98" height="40" rx="12" fill="white"/><text x="212" y="202" font-weight="bold" fill="#203449">60 BPM</text>'
+const tuner='<path d="M55 156A105 105 0 0 1 265 156" stroke="#203449" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M134 54Q160 47 186 54" fill="none" stroke="#209863" stroke-width="16"/><path d="M160 159V69" stroke="#209863" stroke-width="5"/><circle cx="160" cy="159" r="12" fill="#209863"/><text x="160" y="218" text-anchor="middle" fill="#18724d" font-size="32" font-weight="bold">E ✓</text>'
+const finder='<path d="M202 170l56 56" stroke="#213448" stroke-width="20" stroke-linecap="round"/><circle cx="144" cy="111" r="83" fill="white" stroke="#203449" stroke-width="12"/><g text-anchor="middle" font-weight="bold"><text x="144" y="117" font-size="66" fill="#bf3324">G</text><text x="144" y="146" fill="#203449">Sol maior</text><text x="144" y="169" fill="#12618a">G · B · D</text></g>'
+const slides=[
+['VIOLÃO & GUITARRA','Bem-vindo ao <b>Traste.</b>','Sua ferramenta para aprender acordes, dominar o braço do instrumento e tocar com mais liberdade.',guitar],
+['01 · ACORDES','Um acorde.<br>Várias possibilidades.','Descubra diferentes maneiras de tocar o mesmo acorde e explore cada posição no braço.',neck(false)],
+['02 · ESCALAS','Descubra o caminho<br>entre as notas.','Siga as notas, entenda os intervalos e transforme escalas em seus primeiros solos.',neck(true)],
+['03 · TREINO','Pratique no<br>seu ritmo.','Memorize as notas e improvise sobre acompanhamentos de Pop, Blues e Jazz.',practice],
+['04 · AFINADOR','Tudo começa com<br>uma boa afinação.','Use o microfone do seu dispositivo para afinar cada corda do seu violão ou guitarra.',tuner],
+['05 · IDENTIFICAR','Que acorde<br>é esse?','Marque onde você posiciona os dedos e descubra o nome do acorde que está tocando.',finder]]
+function page(i){
+const [tag,title,copy,art]=slides[i],s=document.createElement('section')
+s.className=i?'':'dark'
+s.innerHTML=`<header>${pick}Traste${i<6?'<button data-go="6">Pular</button>':''}</header>
+<svg class="art" viewBox="0 0 320 265" aria-hidden="true"><circle cx="160" cy="133" r="109" fill="${i?'#f3f2eb':'#304862'}"/><g fill="#fc803b" font-size="32"><text x="31" y="65">✦</text><text x="247" y="69">♫</text><text x="44" y="214">♪</text><text x="269" y="191">✦</text></g>${art}</svg>
+<article><small>${tag}</small><h1 tabindex="-1">${title}</h1><p>${copy}</p></article>
+<nav>${i<6?range(6).map(j=>`<button data-go="${j}" aria-label="Tela ${j+1}" ${j===i?'aria-current="step"':''}><i></i></button>`).join(''):''}</nav>
+<footer>${i&&i<6?'<button aria-label="Voltar" data-go="'+(i-1)+'">←</button>':''}<button data-go="${i+1}">${i===5?'Começar a tocar →':i?'Continuar →':'Conhecer o Traste →'}</button></footer><aside>${i===0?'Deslize ou toque para avançar':(i+1)+' de 6'}</aside>`
+return s}
+
+let index=0,busy=false,start,frameId,closed=false
+root.append(page(0))
+function finish(value){
+if(closed)return
+closed=true
+cancelAnimationFrame(frameId)
+if(auto)remember(value)
+dialog.close()
+dialog.remove()
+if(!auto)replay.focus()
+}
+function go(n){
+if(busy||closed||n===index||n<0||n>6)return
+if(n===6)return finish(index===5?'done':'skipped')
+busy=true
+const old=root.firstChild,next=page(n),blend=window.CSS?.supports('mix-blend-mode','plus-lighter')
+old.inert=next.inert=true
+next.style.opacity=0
+root.append(next)
+const t0=performance.now()
+function frame(t){
+ const x=Math.min(1,Math.max(0,(t-t0)/2000)),a=x*x*(3-2*x)
+ if(blend)old.style.opacity=1-a
+ next.style.opacity=a
+ if(x<1){frameId=requestAnimationFrame(frame);return}
+ old.remove()
+ next.inert=false
+ index=n
+ busy=false
+ next.querySelector('h1').focus({preventScroll:true})
+}
+frameId=requestAnimationFrame(frame)
+}
+root.onclick=e=>{const b=e.target.closest('button');if(!b)return
+if(b.closest('header'))return finish('skipped')
+go(+b.dataset.go)}
+root.ontouchstart=e=>{start=!busy&&e.touches.length===1?e.touches[0]:null}
+root.ontouchcancel=()=>{start=null}
+root.ontouchend=e=>{if(!start)return;const p=e.changedTouches[0],d=start.clientX-p.clientX;if(Math.abs(d)>Math.max(45,Math.abs(start.clientY-p.clientY))){if(e.cancelable)e.preventDefault();go(index+Math.sign(d))}start=null}
+dialog.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();if(!e.repeat)go(index+(e.key==='ArrowLeft'?-1:1))}e.stopPropagation()}
+dialog.oncancel=e=>{e.preventDefault();finish('skipped')}
+document.body.append(dialog)
+dialog.tabIndex=-1
+try{dialog.showModal();dialog.focus({preventScroll:true})}catch{dialog.remove();return}
+if(auto){remember('opened');window.trasteTourOpened=true;const note=document.getElementById('releaseNote');if(note)note.hidden=true}
+}
+const state=get(flag)
+if(state!==null&&state!=='pending')return
+if(legacy.some(k=>get(k)!==null)||(state!=='pending'&&navigator.serviceWorker?.controller)){remember('returning');return}
+if(new URLSearchParams(location.search).has('view')||location.hash){remember('pending');return}
+openTour(true)
+})()
+
+</script>
 <script src="./acoustic.js"></script>
 <script>
 const $=s=>document.querySelector(s), arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),join=(n,f)=>arr(n,f).join('')
@@ -1728,7 +1843,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
  const standalone=window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone
  const announce=()=>{
   try{
-   if(!standalone||localStorage.getItem('traste.seenVersion')===current)return
+   if(!standalone||window.trasteTourOpened||localStorage.getItem('traste.seenVersion')===current)return
    $('#releaseNote').hidden=false
    $('#dismissNote').onclick=()=>{
     $('#releaseNote').hidden=true

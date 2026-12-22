@@ -6,6 +6,12 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.11.0] — 2026-12-22
+
+- Apresentação de seis telas na primeira visita, com deslize, setas do teclado e transição suave.
+- Para rever, abra a ajuda (?) e toque em Rever apresentação.
+- Quem já usa o Traste não vê a apresentação automaticamente. Progresso, preferências e sequências salvas são mantidos.
+
 ## [1.10.2] — 2026-12-20
 
 - Nova aba Identificar. Toque uma nota e veja os acordes possíveis. A nota tracejada mostra o próximo passo.
@@ -138,7 +144,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.10.2...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/rodrigofelga/traste/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/rodrigofelga/traste/compare/v1.10.0...v1.10.2
 [1.10.0]: https://github.com/rodrigofelga/traste/compare/v1.9.3...v1.10.0
 [1.9.3]: https://github.com/rodrigofelga/traste/compare/v1.9.2...v1.9.3

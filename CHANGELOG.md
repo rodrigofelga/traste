@@ -14,7 +14,7 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Escuta local, sem gravação nem envio. O microfone é liberado ao parar, fechar ou sair da tela.
 - O Lá grave e as notas vizinhas não são mais confundidos com a oitava acima. Notas repetidas são reconhecidas.
 
-## [1.11.2] — 2026-12-22
+## [1.11.2] — 2026-12-22 (publicada junto com a 1.12.0)
 
 - Botão X para fechar a ajuda, sempre visível durante a rolagem.
 - A apresentação ocupa a tela inteira do celular, sem faixas nas laterais. Com o aparelho deitado, todos os botões ficam visíveis.
@@ -162,8 +162,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
 [Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.12.0...HEAD
-[1.12.0]: https://github.com/rodrigofelga/traste/compare/v1.11.2...v1.12.0
-[1.11.2]: https://github.com/rodrigofelga/traste/compare/v1.11.1...v1.11.2
+[1.12.0]: https://github.com/rodrigofelga/traste/compare/v1.11.1...v1.12.0
+[1.11.2]: https://github.com/rodrigofelga/traste/compare/v1.11.1...8e1960a
 [1.11.1]: https://github.com/rodrigofelga/traste/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/rodrigofelga/traste/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/rodrigofelga/traste/compare/v1.10.0...v1.10.2

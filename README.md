@@ -1,6 +1,6 @@
 # Traste | Violão e guitarra
 
-App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.11.2
+App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.12.0
 
 Dicionário de acordes, escalas, lições guiadas no braço, treino progressivo, afinador e identificação de acordes em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
 
@@ -10,7 +10,7 @@ Abra esta pasta no VS Code. Para uma prévia simples, abra docs/index.html no na
 
     py -m http.server 8080 --bind 127.0.0.1 --directory docs
 
-Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz todos os arquivos test*.cjs (20 suítes, incluindo test-finder.cjs e test-audit.cjs do Identificar e test-onboarding.cjs da apresentação), por exemplo no PowerShell: Get-ChildItem -Filter test*.cjs | ForEach-Object { node $_.FullName }. Não é necessário npm install.
+Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o Live Server do VS Code em docs/index.html. Com Node.js, execute também na raiz todos os arquivos test*.cjs (21 suítes, incluindo test-microfone.cjs do treino com microfone, test-finder.cjs e test-audit.cjs do Identificar e test-onboarding.cjs da apresentação), por exemplo no PowerShell: Get-ChildItem -Filter test*.cjs | ForEach-Object { node $_.FullName }. Não é necessário npm install.
 
 ## Publicar pelo GitHub Desktop
 
@@ -24,7 +24,7 @@ Abra http://localhost:8080/ e use Ctrl+C para encerrar. Outra opção é usar o 
 
 Abra o endereço HTTPS do Pages. No iPhone, use Safari → Compartilhar → Adicionar à Tela de Início e ative Abrir como App da Web se disponível. No Android, use o menu do Chrome → Adicionar à tela inicial → Instalar. Abra pelo ícone com internet uma vez, aguarde o carregamento, feche e reabra em modo avião para testar o cache.
 
-O som começa desligado: ative Som na barra superior para ouvir notas e acordes. O afinador precisa da permissão do microfone e funciona com o som desligado. O áudio é processado localmente. Os acertos ficam no armazenamento local do navegador. O novo endereço começa sem o histórico do site anterior e não há sincronização entre dispositivos. Limpar os dados do site pode remover os acertos e o cache.
+O som começa desligado: ative Som na barra superior para ouvir notas e acordes. O afinador e o treino com microfone (beta, em Escalas) precisam da permissão do microfone e funcionam com o som desligado. O áudio é processado localmente. Os acertos ficam no armazenamento local do navegador. O novo endereço começa sem o histórico do site anterior e não há sincronização entre dispositivos. Limpar os dados do site pode remover os acertos e o cache.
 
 ## Versões
 

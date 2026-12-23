@@ -1,5 +1,5 @@
 const prefix='traste:'+self.registration.scope+':'
-const release='1.11.2'
+const release='1.12.0'
 const version=prefix+release
 const files=['./acoustic.js','./','./index.html','./maple.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png']
 const urls=files.map(f=>new URL(f,self.registration.scope).href)

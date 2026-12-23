@@ -6,6 +6,10 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.11.1] — 2026-12-22
+
+- No iPhone, o topo do app, da apresentação e da tela cheia fica abaixo da faixa desfocada do sistema.
+
 ## [1.11.0] — 2026-12-22
 
 - Apresentação de seis telas na primeira visita, com deslize, setas do teclado e transição suave.
@@ -144,7 +148,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.11.0...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.11.1...HEAD
+[1.11.1]: https://github.com/rodrigofelga/traste/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/rodrigofelga/traste/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/rodrigofelga/traste/compare/v1.10.0...v1.10.2
 [1.10.0]: https://github.com/rodrigofelga/traste/compare/v1.9.3...v1.10.0

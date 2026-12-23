@@ -6,6 +6,11 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.11.2] — 2026-12-22
+
+- Botão X para fechar a ajuda, sempre visível durante a rolagem.
+- A apresentação ocupa a tela inteira do celular, sem faixas nas laterais. Com o aparelho deitado, todos os botões ficam visíveis.
+
 ## [1.11.1] — 2026-12-22
 
 - No iPhone, o topo do app, da apresentação e da tela cheia fica abaixo da faixa desfocada do sistema.
@@ -148,7 +153,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.11.1...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.11.2...HEAD
+[1.11.2]: https://github.com/rodrigofelga/traste/compare/v1.11.1...v1.11.2
 [1.11.1]: https://github.com/rodrigofelga/traste/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/rodrigofelga/traste/compare/v1.10.2...v1.11.0
 [1.10.2]: https://github.com/rodrigofelga/traste/compare/v1.10.0...v1.10.2

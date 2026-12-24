@@ -1,6 +1,6 @@
 # Traste | Violão e guitarra
 
-App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.12.0
+App: https://rodrigofelga.github.io/traste/ · Código: https://github.com/rodrigofelga/traste · Versão 1.13.0
 
 Dicionário de acordes, escalas, lições guiadas no braço, treino progressivo, afinador e identificação de acordes em português. O projeto usa HTML, CSS, JavaScript e Web Audio, sem servidor de dados ou pacotes externos. A pasta docs contém todo o aplicativo.
 

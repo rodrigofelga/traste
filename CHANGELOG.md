@@ -6,6 +6,12 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [1.13.0] — 2026-12-24
+
+- Treino com microfone em dois modos. Iniciante: a escala espera a nota certa e continua, volta após volta, enquanto você tocar. Avançado: siga o ritmo.
+- Contagem de erros nos dois modos. No Avançado, o resultado separa notas fora do tempo, sem tocar e erradas.
+- Botão do microfone sempre visível em telas baixas.
+
 ## [1.12.0] — 2026-12-22
 
 - Treino com microfone (beta) em Escalas: toque no seu instrumento e siga as notas que chegam pela faixa de seis cordas.
@@ -161,7 +167,8 @@ e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Interface em português do Brasil, responsiva e pensada primeiro para celular.
 - Licença MIT e publicação pelo GitHub Pages (main, /docs).
 
-[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.12.0...HEAD
+[Não lançado]: https://github.com/rodrigofelga/traste/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/rodrigofelga/traste/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/rodrigofelga/traste/compare/v1.11.1...v1.12.0
 [1.11.2]: https://github.com/rodrigofelga/traste/compare/v1.11.1...8e1960a
 [1.11.1]: https://github.com/rodrigofelga/traste/compare/v1.11.0...v1.11.1

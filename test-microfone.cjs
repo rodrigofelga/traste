@@ -72,4 +72,11 @@ assert.deepEqual([...o.late],[50,300]);assert.equal(o.good,1)
 const ui=html.slice(html.indexOf('let listening='),html.indexOf('function pathTools'))
 assert(!/fetch\(|XMLHttpRequest|WebSocket|sendBeacon|MediaRecorder/.test(engine+ui))
 assert(/track\.stop\(\)/.test(ui)&&/visibilitychange/.test(ui)&&/pagehide/.test(ui)&&/NotAllowedError/.test(ui))
+// Beginner: only the right note moves on. Rounds repeat without playing the shared note twice.
+const w={path:[45,47,48,47,45].map(m=>({m,n:''})),at:0,right:0,laps:0}
+assert.equal([47,57,45,45,48,47,48,47,45,47].map(m=>ctx.followPluck(w,m)).join(),'wrong,octave,right,ringing,wrong,right,right,right,right,right')
+assert.equal(w.laps,1);assert.equal(w.at,2);assert.equal(w.right,6)
+// Advanced: the previous note still ringing is not a mistake.
+const z={path:[{m:45,n:'A'},{m:47,n:'B'}],period:1,zero:0,hits:new Set(),good:0}
+ctx.ratePluck(z,45,0);assert.equal(ctx.ratePluck(z,45,.7),undefined);assert.match(ctx.ratePluck(z,46,.8),/tente/)
 console.log('microphone practice ok')

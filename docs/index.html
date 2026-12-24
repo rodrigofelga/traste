@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">
-<meta name="traste-version" content="1.12.0">
+<meta name="traste-version" content="1.13.0">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
@@ -247,7 +247,8 @@ body.stage .compact .dot{width:clamp(26px,9vmin,40px);height:clamp(26px,9vmin,40
 @media(max-width:470px){.finderPicks button,.finderPicks select{padding:6px 9px;font-size:13px}.finderPicks select{max-width:110px}}
 .micLaunch{margin:10px 0;width:100%;background:#21374a;color:white}
 #listenScale{max-width:min(560px,96vw);width:100%;max-height:96dvh;padding:16px;line-height:1.4}
-#micTitle:focus{outline:none}
+#listenScale:focus{outline:none}
+#listenScale .micHead{flex-wrap:nowrap}
 #listenScale .panel{margin:8px 0;padding:0;border:0}
 #listenScale p,#totalMic{font-size:14px;color:#485868;margin:6px 0}
 #listenScale .row{justify-content:space-between;flex-wrap:wrap}
@@ -262,14 +263,22 @@ body.stage .compact .dot{width:clamp(26px,9vmin,40px);height:clamp(26px,9vmin,40
 .lane.pulse>b{animation:lanePulse .3s}
 @keyframes lanePulse{0%{background:#4be39b;box-shadow:0 0 0 9px #4be39b66}}
 .flow{position:absolute;left:72px;top:5px;will-change:transform}
+.flow.glide{transition:transform .16s ease-out}
+#listenScale:not(.waits) .flow .more{display:none}
+.micModes{flex:1;margin:0}
+.micModes button{flex:1;justify-content:center}
+#listenScale .micFoot{position:sticky;bottom:-17px;margin:0 -16px;padding:1px 16px 14px;background:#fffefa;z-index:5}
+#listenScale .micFoot .row{flex-wrap:nowrap}
+#fixMic:empty{display:none}
 .flow span{position:absolute;top:calc(var(--row)*var(--r));width:30px;height:var(--row);margin-left:-15px;display:grid;place-items:center;border-radius:12px;background:#1f77b4;color:white;font-weight:bold;font-size:14px}
 .flow .root{background:#b61914}
 .flow .hit,.flow .hit.root{background:#0b8a59;box-shadow:0 0 0 2px #4be39b}
 .flow .near,.flow .near.root{background:#a65a00;box-shadow:0 0 0 2px #ffc266}
 .flow .miss{opacity:.35}
-@media(max-height:620px){#listenScale .panel{display:none}}
-@media(max-height:430px){#listenScale{padding:10px 16px}#listenScale .row+p{display:none}#heardMic{padding:6px 10px;margin:6px 0}}
-@media(prefers-reduced-motion:reduce){.lane.pulse>b{animation:none;background:#4be39b}}
+@media(max-height:760px){#listenScale{padding:12px 16px}#listenScale .micFoot{bottom:-13px;padding-bottom:10px}.lane{--row:18px}#listenScale .compact .cell{height:26px}#listenScale .compact .dot{width:24px;height:24px;font-size:12px}}
+@media(max-height:620px){#listenScale .panel{display:none}.lane{--row:23px}}
+@media(max-height:430px){#listenScale{padding:10px 16px}#listenScale .micFoot{margin:0 -16px;bottom:-11px;padding-bottom:8px}.lane{--row:19px;margin:5px 0}#heardMic{padding:6px 10px;margin:6px 0}}
+@media(prefers-reduced-motion:reduce){.lane.pulse>b{animation:none;background:#4be39b}.flow.glide{transition:none}}
 body.stage .micLaunch{display:none}
 /* Stays in the corner while the help text scrolls. */
 #helpClose{position:sticky;top:0;float:right;z-index:1;width:44px;height:44px;min-height:44px;margin:-8px -8px 0 8px;padding:0;border-radius:50%}
@@ -279,8 +288,8 @@ body.stage .micLaunch{display:none}
 @supports(-webkit-touch-callout:none){@media(orientation:portrait) and (max-width:680px){header{padding-top:32px}body.stage .panel{padding-left:42px}}}
 </style>
 <header><div class=bar><div class=brand><svg viewBox="0 0 44 46"><path fill="#ff7034" d="M22 2C-8 2 1 23 15 40Q22 48 29 40C43 23 52 2 22 2"/><path stroke="#192637" stroke-width="3" stroke-linecap="round" d="M12 19v4m5-9v14m5-19v24m5-19v14m5-9v4"/></svg>Traste</div><nav></nav><button id="soundToggle" class="right" role="switch" aria-checked="false" onclick="toggleSound(this)">Som<i aria-hidden="true"></i></button><button class="round" aria-label="Ajuda" onclick="help.showModal()">?</button></div></header>
-<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.12.0 instalado</b><br>Em Escalas, escolha um caminho e toque em Treinar com microfone para tocar no seu instrumento.</span><button id="dismissNote">Entendi</button></aside>
-<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><button type="button" id="helpClose" aria-label="Fechar ajuda" onclick="help.close()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 tabindex="-1" autofocus>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>Em Escalas, escolha um caminho e toque em Treinar com microfone para tocar no seu instrumento, uma nota por vez, abafando as outras cordas. No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.12.0 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
+<div id="soundInfo" role="status" style="text-align:center;color:#a42c13"></div><aside hidden id="releaseNote" class="pwaNotice"><span><b>Traste 1.13.0 instalado</b><br>Treinar com microfone agora tem modo Iniciante, que espera você tocar cada nota, e Avançado, que conta seus erros.</span><button id="dismissNote">Entendi</button></aside>
+<aside hidden id="updateBanner" class="pwaNotice" role="status"><span id="updateText"></span><button id="laterTraste">Depois</button><button class="primary" id="reloadTraste">Atualizar agora</button></aside><main></main><dialog id=help><button type="button" id="helpClose" aria-label="Fechar ajuda" onclick="help.close()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 tabindex="-1" autofocus>Como estudar</h2><p>Ative Som na barra superior para ouvir as notas. O microfone do afinador funciona mesmo com o som desligado.</p><button class="primary requiresSound" onclick="playNotes([[69,0]],true);this.textContent='Repetir teste · Lá 440 Hz'">Testar som · Lá 440 Hz</button><p>Confira o volume de mídia e a saída Bluetooth. Se estiver na prévia, abra no navegador.</p><p>Escolha uma tônica e um tipo. A 1ª corda é a mais fina. Use Inverter braço para mudar a orientação. A coluna Solta (0) só aparece no início do braço e indica que você não aperta a corda. A faixa clara é a pestana. A casa 1 fica entre a pestana e o primeiro traste metálico. Toque em qualquer casa para ouvir a nota. Deslize o braço para ver mais casas em telas pequenas.</p><p>Em Acordes, escolha uma posição para ver quais cordas tocar. Leia os diagramas da esquerda para a direita, da 6ª à 1ª corda. × significa silêncio e ○ indica corda solta. Use pestana quando necessário.</p><p>Em Escalas, escolha um caminho e toque em Treinar com microfone para tocar no seu instrumento, uma nota por vez, abafando as outras cordas. No Iniciante, a escala espera você. No Avançado, siga o ritmo e veja seus erros. No treino, localize as notas pedidas. Depois de cinco acertos sem ajuda, a região aumenta. Seu progresso fica neste navegador.</p><p><small>Traste 1.13.0 · código aberto (MIT)</small></p><button hidden id="updateCheck">Verificar atualizações</button><p id="updateStatus" role="status"></p><button class=primary onclick="help.close()">Entendi</button><p><small>Violão da Universidade de Iowa via <a href="https://github.com/nbrosowsky/tonejs-instruments">nbrosowsky / tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Amostras cortadas, filtradas, afinadas e comprimidas pelo Traste.</small></p></dialog>
 <!-- Before the samples, so a first visit on a slow network opens on the tour. -->
 <script data-traste-tour>
 ;(()=>{
@@ -882,6 +891,7 @@ function ratePluck(session,m,t){
  if(j<0||j>=session.path.length||session.hits.has(j))return
  const ms=Math.round((d-j)*session.period*1000),want=session.path[j]
  if(want.m!==m){
+  if(session.hits.has(j-1)&&session.path[j-1].m===m)return // The last note is still ringing.
   if((want.m-m)%12===0)return 'Nota certa, oitava diferente · confira a corda'
   return 'Ouvi '+names[m%12]+(Math.floor(m/12)-1)+' · tente '+want.n+(Math.floor(want.m/12)-1)
  }
@@ -890,6 +900,17 @@ function ratePluck(session,m,t){
  const good=Math.abs(ms)<=Math.min(110,session.period*260)
  if(good)session.good++
  return good?'✓ No tempo':ms<0?'Nota certa · adiantou':'Nota certa · atrasou'
+}
+// Beginner practice: the scale waits, and only the right note moves it forward.
+function followPluck(session,m){
+ const want=session.path[session.at],before=session.path[session.at-1]
+ if(m===want.m){
+  session.right++
+  if(++session.at===session.path.length){session.at=1;session.laps++}
+  return 'right'
+ }
+ if(before?.m===m)return 'ringing'
+ return (want.m-m)%12===0?'octave':'wrong'
 }
 let listening=null
 function endListen(q){
@@ -908,6 +929,13 @@ function micDelay(ms){
   return +localStorage.getItem('traste.micDelay')||0
  }catch{return 0}
 }
+function micMode(next){
+ try{
+  if(next)localStorage.setItem('traste.micMode',next)
+  return localStorage.getItem('traste.micMode')==='ritmo'?'ritmo':'espera'
+ }catch{return next||'espera'}
+}
+const errors=n=>n+(n===1?' erro':' erros')
 function listenScale(){
  if(listening||$('#listenScale'))return
  pausePath();stop()
@@ -915,8 +943,9 @@ function listenScale(){
  const pop=document.createElement('dialog')
  pop.id='listenScale'
  pop.className=reversed?'reversed':''
- pop.setAttribute('aria-labelledby','micTitle')
- pop.innerHTML='<div class="row"><b id="micTitle" tabindex="-1" autofocus>Toque no instrumento</b><button id="leaveMic">Fechar</button></div><p>Toque cada nota quando ela chegar à linha · '+Math.round(60000/beat)+' bpm. O áudio fica neste aparelho.</p><div class="row"><strong id="goalMic"></strong><small id="afterMic"></small></div><div class="lane" aria-hidden="true">'+join(6,r=>'<i style="--r:'+r+'"></i>')+'<b></b><div class="flow">'+path.map((p,j)=>'<span class="'+(p.m%12===key?'root':'')+'" style="--r:'+(reversed?p.i:5-p.i)+';left:'+j*STEP+'px">'+p.f+'</span>').join('')+'</div></div><div inert class="panel">'+pathBoard()+'</div><div id="heardMic" role="status">Abafe as outras cordas. Na faixa, o número é a casa.</div><div class="row"><span id="totalMic"></span><button class="primary" id="runMic">Ativar microfone</button></div><p id="fixMic"></p>'
+ pop.setAttribute('aria-label','Treinar com microfone')
+ pop.tabIndex=-1
+ pop.innerHTML='<div class="row micHead"><div class="switch micModes" role="group" aria-label="Modo do treino"><button data-mode="espera">Iniciante</button><button data-mode="ritmo">Avançado</button></div><button id="leaveMic">Fechar</button></div><div class="row"><strong id="goalMic"></strong><small id="afterMic"></small></div><div class="lane" aria-hidden="true">'+join(6,r=>'<i style="--r:'+r+'"></i>')+'<b></b><div class="flow">'+path.map((p,j)=>'<span class="'+(p.m%12===key?'root':'')+'" style="--r:'+(reversed?p.i:5-p.i)+';left:'+j*STEP+'px">'+p.f+'</span>').join('')+path.slice(1,9).map((p,j)=>'<span class="more '+(p.m%12===key?'root':'')+'" style="--r:'+(reversed?p.i:5-p.i)+';left:'+(path.length+j)*STEP+'px">'+p.f+'</span>').join('')+'</div></div><div inert class="panel">'+pathBoard()+'</div><div class="micFoot"><div id="heardMic" role="status"></div><div class="row"><span id="totalMic"></span><button class="primary" id="runMic">Ativar microfone</button></div><p id="fixMic"></p></div>'
  document.body.append(pop)
  const el=id=>pop.querySelector(id),run=el('#runMic'),heard=el('#heardMic'),total=el('#totalMic'),goal=el('#goalMic'),after=el('#afterMic'),lane=el('.lane'),flow=el('.flow'),fix=el('#fixMic')
  const cells=pop.querySelectorAll('.cell'),chips=flow.children
@@ -930,7 +959,50 @@ function listenScale(){
   after.textContent=path[i+1]?'Depois · '+path[i+1].n:'Última nota'
  }
  function say(text,color=''){heard.textContent=text;heard.style.color=color}
+ let mode=micMode()
+ function setMode(next){
+  if(q)endListen(q)
+  mode=micMode(next)
+  pop.classList.toggle('waits',mode==='espera')
+  for(const b of pop.querySelectorAll('[data-mode]')){b.classList.toggle('on',b.dataset.mode===mode);b.setAttribute('aria-pressed',b.dataset.mode===mode)}
+  run.textContent='Ativar microfone';total.textContent=''
+  reset()
+  say(mode==='espera'?'Sem pressa: a escala espera você tocar a nota certa. Na faixa, o número é a casa.':'Toque cada nota quando ela chegar à linha, a '+Math.round(60000/beat)+' bpm. Seus erros são contados.')
+  mode==='ritmo'?delayNote():fix.textContent=''
+ }
+ // A first reading can be corrected a moment later, so a mistake only counts if no right note follows.
+ function slip(a,text){
+  clearTimeout(a.slip)
+  a.slip=setTimeout(()=>{if(listening===a){a.wrong++;a.streak=0;say(text,'#93400c');a.score()}},140)
+ }
+ function wait(a){
+  flow.classList.add('glide')
+  a.score=()=>{total.textContent=a.right+(a.right===1?' nota certa':' notas certas')+' · '+errors(a.wrong)+(a.laps?' · '+a.laps+(a.laps===1?' volta':' voltas'):'')}
+  a.score();move(0);say('Toque '+path[0].n+'. A escala espera por você.')
+  a.node.port.onmessage=({data})=>{
+   if(listening!==a)return
+   const j=a.at,laps=a.laps,want=path[j],got=followPluck(a,data.m)
+   if(got==='ringing')return
+   if(got==='octave'){say('Nota certa, oitava diferente · confira a corda','#93400c');return}
+   if(got==='wrong'){slip(a,'Ouvi '+names[data.m%12]+(Math.floor(data.m/12)-1)+' · tente '+want.n+(Math.floor(want.m/12)-1)+(data.m<want.m?', mais agudo':', mais grave'));return}
+   clearTimeout(a.slip)
+   if(a.laps>laps){
+    // The last note is also the first of the next round: jump back unseen and keep going.
+    for(const c of chips)c.classList.remove('hit')
+    for(const c of cells)c.classList.remove('micHit')
+    flow.classList.remove('glide');move(0);void flow.offsetWidth;flow.classList.add('glide')
+   }
+   chips[a.at-1].classList.add('hit')
+   mark(a.at);point(want).classList.add('micHit');move(a.at)
+   lane.classList.remove('pulse');void lane.offsetWidth;lane.classList.add('pulse')
+   const clean=a.laps>laps&&a.wrong===a.lapWrong
+   if(a.laps>laps)a.lapWrong=a.wrong
+   say(clean?'✓ Volta sem erros! Continue ou experimente o Avançado.':a.laps>laps?'✓ Volta completa! Continue.':'✓ '+want.n+' · agora '+path[a.at].n,'#126348')
+   a.score()
+  }
+ }
  function reset(){
+  flow.classList.remove('glide')
   for(const c of cells)c.classList.remove('micHit')
   for(const c of chips)c.classList.remove('hit','near','miss')
   mark(0);move(-.6)
@@ -946,7 +1018,7 @@ function listenScale(){
  }
  let q
  function stopMic(msg){
-  if(q)endListen(q)
+  if(q){clearTimeout(q.slip);endListen(q)}
   run.textContent='Repetir'
   if(msg)say(msg)
  }
@@ -956,10 +1028,12 @@ function listenScale(){
  window.addEventListener('pagehide',leave)
  el('#leaveMic').onclick=()=>pop.close()
  pop.onclose=leave
- pop.showModal();reset();delayNote()
+ for(const b of pop.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode)
+ pop.showModal();pop.focus();setMode()
  run.onclick=async()=>{
-  if(listening){stopMic('Treino interrompido.');return}
-  const a=q=listening={path,period:beat/1000,hits:new Set(),good:0,late:[]}
+  if(listening){stopMic(q?.laps!=null&&q.right?'Muito bem! '+total.textContent:'Treino interrompido.');return}
+  const a=q=listening={path,period:beat/1000,hits:new Set(),good:0,late:[],wrong:0,bad:new Set(),quiet:0,streak:0,score(){}}
+  if(mode==='espera')Object.assign(a,{at:0,right:0,laps:0,lapWrong:0})
   const lag=micDelay()/1000
   run.textContent='Parar';total.textContent='';fix.textContent='';say('Aguardando microfone…')
   reset()
@@ -985,20 +1059,26 @@ function listenScale(){
    node.connect(ctx.destination) // Output remains silent.
    navigator.wakeLock?.request('screen').then(lock=>{if(listening===a)a.lock=lock;else lock.release()}).catch(()=>{})
    ctx.onstatechange=()=>{if(listening===a&&ctx.state!=='running')stopMic('Treino interrompido.')}
+   a.ready=true
+   if(mode==='espera'){wait(a);return}
    a.zero=ctx.currentTime+4*a.period
-   let shown=-1,count=0,passed=0,streak=0,skew=null
-   const score=()=>{total.textContent=a.hits.size+'/'+path.length+' notas · '+a.good+' no tempo'+(streak>2?' · '+streak+' seguidas':'')}
+   let shown=-1,count=0,passed=0,skew=null
+   // Each beat adds one mistake at most: off the beat, silent, or a wrong note instead.
+   const wrongs=()=>[...a.bad].filter(j=>!a.hits.has(j)).length,faults=()=>a.hits.size-a.good+a.quiet+wrongs()
+   const score=a.score=()=>{total.textContent=a.good+' no tempo · '+errors(faults())+(a.streak>2?' · '+a.streak+' seguidas':'')}
    node.port.onmessage=({data})=>{
     if(listening!==a)return
     const t=data.t-lag,good=a.good,msg=ratePluck(a,data.m,t)
     if(!msg)return
     const j=Math.round((t-a.zero)/a.period)
+    if(!a.hits.has(j)){a.bad.add(j);if(!msg.includes('oitava')){slip(a,msg);return}}
     if(a.hits.has(j)){
+     clearTimeout(a.slip)
      const onTime=a.good>good
      point(path[j]).classList.add('micHit')
      chips[j].classList.remove('miss')
      chips[j].classList.add(onTime?'hit':'near')
-     streak=onTime?streak+1:0
+     a.streak=onTime?a.streak+1:0
      lane.classList.remove('pulse');void lane.offsetWidth;if(onTime)lane.classList.add('pulse')
     }
     say(msg,msg.includes('✓')?'#126348':'#93400c')
@@ -1016,7 +1096,8 @@ function listenScale(){
     move(d)
     if(d>=path.length-.25){
      score();goal.textContent='Fim do treino';after.textContent=''
-     stopMic(a.hits.size?'Acertos no tempo · '+Math.round(100*a.good/path.length)+'%':'Sem acertos. Confira a afinação e aproxime o instrumento.')
+     const off=a.hits.size-a.good
+     stopMic(a.hits.size?Math.round(100*a.good/path.length)+'% no tempo · '+errors(faults())+(faults()?': '+off+' fora do tempo, '+a.quiet+' sem tocar, '+wrongs()+(wrongs()===1?' nota errada':' notas erradas'):''):errors(faults())+'. Confira a afinação e aproxime o instrumento.')
      const mid=a.late.sort((x,y)=>x-y)[a.late.length>>1]
      delayNote(a.late.length>4&&Math.abs(mid)>=25?mid:0)
      return
@@ -1024,7 +1105,7 @@ function listenScale(){
     if(shown!==i&&i<path.length){shown=i;mark(i)}
     // Wait for a late pluck and its analysis before calling a note missed.
     while(passed<path.length&&d>passed+.5+.12/a.period){
-     if(!a.hits.has(passed)){chips[passed].classList.add('miss');streak=0;score()}
+     if(!a.hits.has(passed)){if(!a.bad.has(passed))a.quiet++;chips[passed].classList.add('miss');a.streak=0;score()}
      passed++
     }
     const left=Math.ceil(-d)
